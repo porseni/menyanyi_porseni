@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Pengumpulan Lagu Menyanyi Islami — PORSENI MI Kabupaten Tulungagung 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+          },
+          colors: {
+            coral: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFF8F7;
+      color: #1E293B;
+      -webkit-text-size-adjust: 100%;
+    }
+    h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+    .coral-hero { background: linear-gradient(135deg, #BE123C 0%, #E11D48 48%, #EA580C 100%); }
+    .coral-card-shadow { box-shadow: 0 12px 32px -8px rgba(225, 29, 72, 0.13), 0 4px 12px -2px rgba(15, 23, 42, 0.05); }
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    input, select, textarea { max-width: 100%; min-width: 0; }
+    input[type="datetime-local"] { display: block; width: 100%; min-height: 42px; }
+    input[type="range"].audio-seek { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"].audio-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: #FECDD3; }
+    input[type="range"].audio-seek::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 16px; height: 16px;
+      border-radius: 50%; background: #E11D48; margin-top: -5px; box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <script>
+    // TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA (/exec) DI ANTARA TANDA KUTIP DI BAWAH INI:
+    const DEFAULT_APPS_SCRIPT_URL = "";
+
+    // URL Logo Resmi PORSENI MI Kabupaten Tulungagung 2026
+    const OFFICIAL_LOGO_PRIMARY = "https://lh3.googleusercontent.com/d/1iaPFxQM-3T5vFzTOXSdwnuHt-zs8Kxei";
+    const OFFICIAL_LOGO_FALLBACK = "https://drive.google.com/thumbnail?id=1iaPFxQM-3T5vFzTOXSdwnuHt-zs8Kxei&sz=w1000";
+  </script>
+
+  <!-- HEADER / HERO BANNER -->
+  <header class="coral-hero text-white relative overflow-hidden shadow-lg">
+    <div class="islamic-pattern absolute inset-0 pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 relative z-10">
+      <div class="flex flex-col md:flex-row items-center gap-5 sm:gap-6 text-center md:text-left">
+
+        <!-- Logo Resmi PORSENI MI Kabupaten Tulungagung 2026 (Diperbesar & Press Penuh dengan Bingkai) -->
+        <div id="secretLogoTrigger" title="PORSENI MI Kabupaten Tulungagung 2026" class="relative shrink-0 cursor-pointer select-none group">
+          <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-2xl bg-white p-0 shadow-2xl flex items-center justify-center ring-4 ring-white/35 transition-transform group-hover:scale-105 overflow-hidden">
+            <img id="officialLogoImg"
+              src="https://lh3.googleusercontent.com/d/1iaPFxQM-3T5vFzTOXSdwnuHt-zs8Kxei"
+              alt="Logo PORSENI MI Kabupaten Tulungagung 2026"
+              class="w-full h-full object-contain scale-[1.36]"
+              onerror="handleLogoError(this)" />
+            <svg id="fallbackLogoSvg" viewBox="0 0 120 120" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="120" fill="#059669"/>
+              <text x="60" y="56" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">PORSENI MI</text>
+              <text x="60" y="75" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="11" fill="#FDE047">TULUNGAGUNG</text>
+            </svg>
+          </div>
+          <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">
+            2026
+          </span>
+        </div>
+
+        <!-- Judul Kegiatan -->
+        <div class="flex-1 min-w-0">
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide mb-2">
+            <i data-lucide="music" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+            <span>CABANG LOMBA MENYANYI ISLAMI</span>
+          </div>
+          <h1 id="headerEventTitle" class="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-snug break-words">
+            PORSENI MI Kabupaten Tulungagung 2026
+          </h1>
+          <p id="headerEventSubtitle" class="text-rose-100 text-xs sm:text-sm md:text-base mt-1.5 max-w-2xl mx-auto md:mx-0">
+            Portal Resmi Pengumpulan Berkas Lagu / Musik Iringan Peserta Tingkat Kabupaten Tulungagung
+          </p>
+        </div>
+
+        <!-- Status Portal & Countdown -->
+        <div class="w-full sm:w-auto shrink-0 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-4 py-3 text-center sm:min-w-[190px]">
+          <div class="text-[11px] uppercase tracking-wider text-rose-100 font-semibold">Status Unggah</div>
+          <div id="portalStatusBadge" class="mt-1 inline-flex items-center gap-1.5 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+            <span>DIBUKA</span>
+          </div>
+          <div id="countdownText" class="text-[11px] text-amber-200 font-medium mt-1.5">
+            Siap menerima berkas
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW 1: HALAMAN PESERTA -->
+    <section id="participantView" class="space-y-6">
+
+      <div id="demoModeBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-3">
+        <div class="p-2 bg-amber-100 text-amber-700 rounded-xl shrink-0">
+          <i data-lucide="info" class="w-5 h-5"></i>
+        </div>
+        <div class="text-xs sm:text-sm text-amber-900 min-w-0">
+          <p class="font-bold">Database Google Spreadsheet Belum Dihubungkan</p>
+          <p class="text-amber-800 mt-0.5 leading-relaxed">Saat ini berjalan di penyimpanan lokal browser. Panitia dapat menempel URL Google Apps Script (<code class="break-all">/exec</code>) di dalam kode <code>index.html</code> atau melalui <strong>Dashboard Admin &rarr; Database</strong>.</p>
+        </div>
+      </div>
+
+      <div id="portalClosedScreen" class="hidden bg-white rounded-3xl coral-card-shadow border border-rose-200 p-6 sm:p-12 text-center max-w-2xl mx-auto">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-5">
+          <i data-lucide="lock" class="w-8 h-8 sm:w-10 sm:h-10"></i>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-slate-800">Pengumpulan Berkas Ditutup</h2>
+        <p id="portalClosedMessage" class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+          Mohon maaf, batas waktu pengumpulan berkas lagu Menyanyi Islami PORSENI MI Kabupaten Tulungagung 2026 telah berakhir atau ditutup sementara oleh Panitia.
+        </p>
+        <div class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-rose-700 bg-rose-50 px-4 py-2.5 rounded-2xl border border-rose-200">
+          <i data-lucide="phone-call" class="w-4 h-4 shrink-0"></i>
+          <span>Silakan hubungi Panitia / Koordinator Cabang Seni PORSENI Kabupaten jika ada kendala mendesak.</span>
+        </div>
+      </div>
+
+      <div id="uploadFormContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Kolom Kiri (8/12): Formulir Unggah -->
+        <div class="lg:col-span-8 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 overflow-hidden">
+          <div class="bg-gradient-to-r from-rose-50 to-orange-50 px-5 sm:px-6 py-4 border-b border-rose-100 flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-coral-600 text-white flex items-center justify-center shadow-sm shrink-0">
+              <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-base sm:text-lg font-bold text-slate-800">Formulir Unggah Berkas Lagu</h2>
+              <p class="text-xs text-slate-500">Isi data peserta sesuai Surat Tugas Kontingen KKM</p>
+            </div>
+          </div>
+
+          <form id="songUploadForm" class="p-5 sm:p-6 space-y-5">
+
+            <div class="min-w-0">
+              <label for="namaPeserta" class="block text-sm font-bold text-slate-700 mb-1.5">
+                1. Nama Lengkap Peserta (HURUF KAPITAL) <span class="text-rose-600">*</span>
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <i data-lucide="user" class="w-4 h-4"></i>
+                </span>
+                <input type="text" id="namaPeserta" required placeholder="KETIK NAMA LENGKAP DENGAN HURUF KAPITAL..."
+                  class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition text-sm font-semibold uppercase" />
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">
+                2. Kategori Lomba (Putra / Putri) <span class="text-rose-600">*</span>
+              </label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer min-w-0">
+                  <input type="radio" name="kategori" value="Putra" required class="peer sr-only" />
+                  <div class="p-3 sm:p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center justify-center gap-2 font-bold text-xs sm:text-sm text-slate-700 peer-checked:text-coral-700">
+                    <i data-lucide="user-check" class="w-4 h-4 shrink-0"></i>
+                    <span>PUTRA (PA)</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer min-w-0">
+                  <input type="radio" name="kategori" value="Putri" required class="peer sr-only" />
+                  <div class="p-3 sm:p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center justify-center gap-2 font-bold text-xs sm:text-sm text-slate-700 peer-checked:text-coral-700">
+                    <i data-lucide="user-check" class="w-4 h-4 shrink-0"></i>
+                    <span>PUTRI (PI)</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="min-w-0">
+                <label for="kkmAsal" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  3. KKM Asal <span class="text-rose-600">*</span>
+                </label>
+                <select id="kkmAsal" required
+                  class="w-full px-3.5 py-3 rounded-xl border border-slate-200 focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition text-sm font-medium bg-white truncate">
+                  <option value="">-- Pilih KKM Asal --</option>
+                </select>
+              </div>
+
+              <div class="min-w-0">
+                <label for="lembagaAsal" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  4. Nama Lembaga Asal <span class="text-rose-600">*</span>
+                </label>
+                <select id="lembagaAsal" required disabled
+                  class="w-full px-3.5 py-3 rounded-xl border border-slate-200 focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition text-sm font-medium bg-white disabled:bg-slate-100 disabled:text-slate-400 truncate">
+                  <option value="">-- Pilih KKM Terlebih Dahulu --</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="manualLembagaWrap" class="hidden min-w-0">
+              <label for="lembagaManual" class="block text-xs font-bold text-coral-700 mb-1">
+                Ketik Nama Madrasah / Lembaga Asal (HURUF KAPITAL) <span class="text-rose-600">*</span>
+              </label>
+              <input type="text" id="lembagaManual" placeholder="CONTOH: MIS AL-HIKMAH TULUNGAGUNG"
+                class="w-full px-4 py-2.5 rounded-xl border border-coral-300 focus:border-coral-600 focus:ring-4 focus:ring-coral-500/10 outline-none text-sm uppercase" />
+            </div>
+
+            <div class="min-w-0">
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">
+                5. Judul Lagu Pilihan <span class="text-rose-600">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="cursor-pointer min-w-0">
+                  <input type="radio" name="judulLagu" value="Ibu (New Sakha)" required class="peer sr-only" />
+                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+                    <span class="text-sm font-bold text-slate-800 truncate">Ibu (New Sakha)</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer min-w-0">
+                  <input type="radio" name="judulLagu" value="Ya Rasulullah" required class="peer sr-only" />
+                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+                    <span class="text-sm font-bold text-slate-800 truncate">Ya Rasulullah</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer min-w-0">
+                  <input type="radio" name="judulLagu" value="Ya Saidi" required class="peer sr-only" />
+                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+                    <span class="text-sm font-bold text-slate-800 truncate">Ya Saidi</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer min-w-0">
+                  <input type="radio" name="judulLagu" value="Atfaitha" required class="peer sr-only" />
+                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
+                    <span class="text-sm font-bold text-slate-800 truncate">Atfaitha</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="min-w-0">
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">
+                6. Unggah Berkas Lagu / Musik Iringan <span class="text-rose-600">*</span>
+              </label>
+              <div id="dropZone" class="border-2 border-dashed border-rose-300 hover:border-coral-600 bg-rose-50/40 rounded-2xl p-5 text-center transition cursor-pointer">
+                <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" required class="hidden" />
+                <div class="w-12 h-12 rounded-2xl bg-white text-coral-600 shadow-sm flex items-center justify-center mx-auto mb-2.5">
+                  <i data-lucide="file-audio" class="w-6 h-6"></i>
+                </div>
+                <p class="text-sm font-bold text-slate-800">Klik untuk memilih berkas lagu atau seret ke sini</p>
+                <p class="text-xs text-slate-500 mt-1">Format didukung: MP3, WAV, M4A, OGG, AAC (Maksimal 25 MB)</p>
+              </div>
+
+              <div id="localPreviewBox" class="hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="disc" class="w-5 h-5 text-coral-600 shrink-0 animate-spin" style="animation-duration: 6s;"></i>
+                    <div class="min-w-0">
+                      <p id="selectedFileName" class="text-xs font-bold text-slate-800 truncate">file.mp3</p>
+                      <p id="selectedFileSize" class="text-[11px] text-slate-500">0 MB</p>
+                    </div>
+                  </div>
+                  <button type="button" id="removeSelectedFileBtn" class="shrink-0 text-xs font-semibold text-rose-600 hover:text-rose-800 px-2.5 py-1 rounded-lg hover:bg-rose-100 transition">
+                    Ganti File
+                  </button>
+                </div>
+                <audio id="localAudioPreview" controls class="w-full h-10"></audio>
+              </div>
+            </div>
+
+            <div id="uploadProgressWrap" class="hidden space-y-1.5">
+              <div class="flex justify-between text-xs font-bold text-coral-700 gap-2">
+                <span id="uploadProgressLabel" class="truncate">Mengunggah berkas ke server...</span>
+                <span id="uploadProgressPercent" class="shrink-0">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden">
+                <div id="uploadProgressBar" class="h-full coral-hero transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <button type="submit" id="submitUploadBtn"
+              class="w-full coral-hero hover:opacity-95 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-rose-500/25 flex items-center justify-center gap-2.5 transition transform active:scale-[0.99]">
+              <i data-lucide="send" class="w-5 h-5 shrink-0"></i>
+              <span>Kirim &amp; Simpan Berkas Lagu</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Kolom Kanan (4/12): Petunjuk Pengumpulan & Tanda Bukti Unggah -->
+        <div class="lg:col-span-4 min-w-0 space-y-6">
+          <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 sm:p-6 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-bold text-slate-800">Petunjuk Pengumpulan</h3>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span>Pastikan berkas audio iringan (Minus One) telah diuji coba dan jernih sebelum dikirim.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span>Penulisan nama peserta wajib menggunakan <strong>HURUF KAPITAL</strong> sesuai identitas resmi.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span>Pilih <strong>KKM Asal</strong> (KKMI 1 s.d. KKMI 7) lalu pilih <strong>Nama Lembaga Asal</strong> sesuai daftar resmi Kabupaten Tulungagung.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <span>Simpan tanda bukti unggah setelah berkas terkirim.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div id="receiptCard" class="hidden bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl shadow-xl p-5 sm:p-6 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-300"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-base">Berkas Berhasil Diterima!</h3>
+                <p class="text-[11px] text-emerald-100" id="receiptTime">-</p>
+              </div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3.5 text-xs space-y-1.5 border border-white/15">
+              <p><span class="text-emerald-200">Peserta:</span> <strong id="receiptName">-</strong> (<span id="receiptCat">-</span>)</p>
+              <p><span class="text-emerald-200">Lembaga:</span> <strong id="receiptSchool">-</strong></p>
+              <p><span class="text-emerald-200">KKM:</span> <strong id="receiptKKM">-</strong></p>
+              <p><span class="text-emerald-200">Judul Lagu:</span> <strong id="receiptSong">-</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DASHBOARD ADMIN -->
+    <section id="adminDashboardView" class="hidden space-y-6">
+
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-12 h-12 rounded-2xl coral-hero flex items-center justify-center shadow-lg shrink-0">
+            <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-extrabold">Dashboard Admin &amp; Operator Lagu</h2>
+              <span class="bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full">PANITIA</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-0.5">Kelola berkas lagu, isi nomor urut tampil, test audio, notifikasi masuk, dan kontrol batas waktu.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
+          <button type="button" id="refreshAdminBtn" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>Segarkan</span>
+          </button>
+          <button type="button" id="openApiConfigModalBtn" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold px-3 py-2.5 rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="database" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>Database</span>
+          </button>
+          <button type="button" id="exitAdminBtn" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl coral-card-shadow border border-rose-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-amber-50 via-rose-50 to-orange-50 px-5 sm:px-6 py-3.5 border-b border-rose-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="relative flex h-3 w-3 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-coral-600"></span>
+            </span>
+            <h3 class="font-bold text-xs sm:text-sm text-slate-800">Notifikasi Peserta yang Sudah &amp; Barusan Upload</h3>
+          </div>
+          <span id="notifSummaryBadge" class="text-xs font-bold text-coral-700 bg-white px-3 py-1 rounded-full border border-rose-200 shrink-0">
+            0 Berkas Masuk
+          </span>
+        </div>
+        <div id="recentUploadsFeed" class="p-4 flex gap-3 overflow-x-auto">
+          <p class="text-xs text-slate-500 py-1 px-2">Belum ada berkas lagu yang masuk.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <div class="lg:col-span-4 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-4">
+            <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-coral-600 shrink-0"></i>
+              <span>Rekapitulasi Berkas Masuk</span>
+            </h3>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="bg-rose-50 rounded-2xl p-3 border border-rose-100 min-w-0">
+                <div id="statTotal" class="text-2xl font-extrabold text-coral-600">0</div>
+                <div class="text-[11px] font-bold text-slate-600 truncate">Total Lagu</div>
+              </div>
+              <div class="bg-blue-50 rounded-2xl p-3 border border-blue-100 min-w-0">
+                <div id="statPutra" class="text-2xl font-extrabold text-blue-600">0</div>
+                <div class="text-[11px] font-bold text-slate-600 truncate">Putra (PA)</div>
+              </div>
+              <div class="bg-emerald-50 rounded-2xl p-3 border border-emerald-100 min-w-0">
+                <div id="statPutri" class="text-2xl font-extrabold text-emerald-600">0</div>
+                <div class="text-[11px] font-bold text-slate-600 truncate">Putri (PI)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <button type="button" id="downloadAllZipBtn"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+              <i data-lucide="folder-archive" class="w-4 h-4 shrink-0"></i>
+              <span>Download Semua (1 Folder ZIP)</span>
+            </button>
+            <button type="button" id="exportCsvBtn"
+              class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+              <span>Export Rekap Excel (CSV)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2 min-w-0">
+              <i data-lucide="clock" class="w-4 h-4 text-coral-600 shrink-0"></i>
+              <span>Kontrol Buka / Tutup Portal &amp; Batas Waktu Upload</span>
+            </h3>
+
+            <label class="inline-flex items-center gap-2.5 cursor-pointer bg-slate-50 px-3.5 py-1.5 rounded-full border border-slate-200 shrink-0">
+              <span id="adminToggleLabel" class="text-xs font-extrabold text-emerald-700">PORTAL DIBUKA</span>
+              <input type="checkbox" id="adminPortalOpenToggle" checked class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600 relative"></div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-5 min-w-0">
+              <label for="adminDeadlineInput" class="block text-xs font-bold text-slate-600 mb-1.5">
+                Batas Waktu Otomatis (Opsional)
+              </label>
+              <input type="datetime-local" id="adminDeadlineInput"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-white focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none" />
+            </div>
+            <div class="md:col-span-7 min-w-0">
+              <label for="adminClosedMsgInput" class="block text-xs font-bold text-slate-600 mb-1.5">
+                Pesan Saat Portal Ditutup
+              </label>
+              <input type="text" id="adminClosedMsgInput" placeholder="Pesan penutupan untuk peserta..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-white focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none h-[42px]" />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+            <a id="openDriveFolderLink" href="#" target="_blank" class="hidden text-xs font-bold text-coral-700 hover:underline inline-flex items-center justify-center sm:justify-start gap-1.5 py-1">
+              <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Buka Folder Google Drive Panitia</span>
+            </a>
+            <button type="button" id="saveAdminSettingsBtn"
+              class="sm:ml-auto coral-hero hover:opacity-95 text-white text-xs font-bold px-5 py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
+              <i data-lucide="save" class="w-4 h-4 shrink-0"></i>
+              <span>Simpan Pengaturan Waktu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+            <i data-lucide="grid" class="w-4 h-4 text-coral-600 shrink-0"></i>
+            <span>Monitoring Kelengkapan Setoran per KKM (KKMI 1 s.d. KKMI 7)</span>
+          </h3>
+          <span class="text-[11px] text-slate-500">Status Putra (PA) &amp; Putri (PI)</span>
+        </div>
+        <div id="kkmMatrixGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-xl border border-slate-800 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" id="playerPlayPauseBtn" disabled
+              class="w-12 h-12 rounded-2xl coral-hero disabled:opacity-40 text-white flex items-center justify-center shrink-0 shadow-lg transition">
+              <i data-lucide="play" class="w-5 h-5"></i>
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] uppercase tracking-wider font-bold text-amber-400">Uji Coba Pemutar Audio Web</span>
+                <span id="playerStatusPill" class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">Siap</span>
+              </div>
+              <h4 id="playerTrackTitle" class="font-bold text-sm sm:text-base truncate mt-0.5">Klik tombol "Putar" pada daftar lagu di bawah</h4>
+              <p id="playerTrackMeta" class="text-xs text-slate-400 truncate">Mendukung pemutaran langsung di browser tanpa kendala</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 shrink-0">
+            <button type="button" id="playerPrevBtn" disabled class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white transition" title="Lagu Sebelumnya">
+              <i data-lucide="skip-back" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="playerNextBtn" disabled class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white transition" title="Lagu Berikutnya">
+              <i data-lucide="skip-forward" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="playerCurrentTime" class="text-[11px] font-mono text-slate-400 w-10 text-right shrink-0">00:00</span>
+          <input type="range" id="playerSeekBar" min="0" max="100" value="0" class="audio-seek flex-1 min-w-0" />
+          <span id="playerDuration" class="text-[11px] font-mono text-slate-400 w-10 shrink-0">00:00</span>
+        </div>
+        <audio id="masterAdminAudio" class="hidden"></audio>
+      </div>
+
+      <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 overflow-hidden">
+        <div class="p-5 border-b border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base text-slate-800">Daftar Berkas Lagu Terkumpul</h3>
+              <p class="text-xs text-slate-500">Isi kolom <strong>No. Urut</strong> untuk memperbarui nama file secara otomatis (kosongkan jika tanpa nomor urut).</p>
+            </div>
+            <span class="text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full">
+              Format: [No Urut_]Putra/Putri_Judul_KKM_Lembaga_NAMA
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <input type="text" id="adminSearchInput" placeholder="Cari nama / madrasah..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-coral-500 outline-none" />
+            <select id="adminFilterKKM" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs bg-white outline-none truncate">
+              <option value="">Semua KKM</option>
+            </select>
+            <select id="adminFilterKategori" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs bg-white outline-none">
+              <option value="">Putra &amp; Putri</option>
+              <option value="Putra">Putra</option>
+              <option value="Putri">Putri</option>
+            </select>
+            <select id="adminFilterLagu" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs bg-white outline-none">
+              <option value="">Semua Judul Lagu</option>
+              <option value="Ibu (New Sakha)">1. Ibu (New Sakha)</option>
+              <option value="Ya Rasulullah">2. Ya Rasulullah</option>
+              <option value="Ya Saidi">3. Ya Saidi</option>
+              <option value="Atfaitha">4. Atfaitha</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                <th class="py-3.5 px-3 w-10">No</th>
+                <th class="py-3.5 px-3 w-36">No. Urut Tampil</th>
+                <th class="py-3.5 px-3">Peserta &amp; Lembaga</th>
+                <th class="py-3.5 px-3">KKM &amp; Kategori</th>
+                <th class="py-3.5 px-3">Judul Lagu &amp; Nama File</th>
+                <th class="py-3.5 px-3">Waktu Upload</th>
+                <th class="py-3.5 px-3 text-right">Aksi Audio &amp; Berkas</th>
+              </tr>
+            </thead>
+            <tbody id="adminSongsTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <tr>
+                <td colspan="7" class="py-10 text-center text-slate-400">Belum ada data lagu yang diunggah.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="adminSongsMobileCards" class="md:hidden p-4 space-y-3">
+          <p class="py-6 text-center text-slate-400 text-xs">Belum ada data lagu yang diunggah.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-rose-100 py-5 px-4 mt-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
+      <p>&copy; 2026 Panitia PORSENI MI Kabupaten Tulungagung — Cabang Menyanyi Islami.</p>
+      <div class="flex items-center justify-center gap-2">
+        <span>Panitia Kabupaten Tulungagung</span>
+        <button type="button" id="secretAdminFooterBtn" aria-label="Akses Khusus" title="♪"
+          class="ml-1 w-7 h-7 rounded-full text-slate-300 hover:text-coral-600 hover:bg-rose-50 flex items-center justify-center transition cursor-pointer select-none shrink-0">
+          ♪
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: INPUT PIN ADMIN ("menyanyi porseni") -->
+  <div id="adminPinModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-rose-100 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl coral-hero text-white flex items-center justify-center shrink-0">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-bold text-base text-slate-800 truncate">Akses Khusus Admin</h3>
+            <p class="text-[11px] text-slate-500">Masukkan PIN Panitia untuk mengelola berkas</p>
+          </div>
+        </div>
+        <button type="button" id="closePinModalBtn" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="adminPinForm" class="space-y-4">
+        <div>
+          <label for="adminPinInput" class="block text-xs font-bold text-slate-700 mb-1">PIN Keamanan</label>
+          <div class="relative">
+            <input type="password" id="adminPinInput" required placeholder="Masukkan PIN..."
+              class="w-full px-4 py-3 pr-10 rounded-xl border border-slate-200 focus:border-coral-600 focus:ring-4 focus:ring-coral-500/10 outline-none text-sm font-semibold" />
+            <button type="button" id="togglePinVisibilityBtn" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p id="pinErrorText" class="hidden text-xs font-semibold text-rose-600 mt-1.5">PIN salah! Silakan periksa kembali.</p>
+        </div>
+
+        <button type="submit" class="w-full coral-hero text-white font-bold py-3 rounded-xl shadow-lg shadow-rose-500/20 text-sm">
+          Buka Dashboard Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: KONFIGURASI URL GOOGLE APPS SCRIPT / SPREADSHEET -->
+  <div id="apiConfigModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-bold text-base text-slate-800 flex items-center gap-2 min-w-0">
+          <i data-lucide="database" class="w-5 h-5 text-coral-600 shrink-0"></i>
+          <span class="truncate">Koneksi Database Google Spreadsheet</span>
+        </h3>
+        <button type="button" id="closeApiConfigBtn" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Tempel URL Web App <strong>Google Apps Script</strong> (<code class="break-all">https://script.google.com/macros/s/.../exec</code>) agar seluruh unggahan peserta langsung tersimpan ke Spreadsheet dan folder Drive <strong>Berkas Lagu Menyanyi Islami Porseni Kabupaten</strong>.
+      </p>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">URL Web App Google Apps Script (/exec)</label>
+        <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:border-coral-600 outline-none" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="saveAppsScriptUrlBtn" class="w-full sm:w-auto coral-hero text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow">
+          Simpan &amp; Hubungkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PROGRESS DOWNLOAD ZIP SELURUH FOLDER -->
+  <div id="zipProgressModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto animate-bounce">
+        <i data-lucide="folder-archive" class="w-7 h-7"></i>
+      </div>
+      <h3 class="font-bold text-lg text-slate-800">Mengemas Folder Lagu (ZIP)</h3>
+      <p id="zipStatusText" class="text-xs text-slate-600 break-words">Menyiapkan berkas dari server...</p>
+      <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+        <div id="zipProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
+
+  <script>
+    function handleLogoError(imgEl) {
+      if (!imgEl.dataset.triedFallback) {
+        imgEl.dataset.triedFallback = "1";
+        imgEl.src = OFFICIAL_LOGO_FALLBACK;
+      } else {
+        imgEl.classList.add("hidden");
+        document.getElementById("fallbackLogoSvg").classList.remove("hidden");
+      }
+    }
+
+    const MASTER_KKM_TULUNGAGUNG = {
+      "KKMI 1 (Kalidawir)": [
+        "MIN 1 TULUNGAGUNG",
+        "MIS AL HIDAYAH 01 BETAK",
+        "MIS AL HIDAYAH 02 BETAK",
+        "MIS AL HUDA JOHO",
+        "MIS DARUL MUTTAQIN",
+        "MIS DARUL ULUM KALIBATUR",
+        "MIS DARUL ULUM SALAKKEMBANG",
+        "MIS DARUSSA'ADAH",
+        "MIS DARUSSALAMAH",
+        "MIS HIDAYATUTH THOLIBIN KARANGTALUN",
+        "MIS ISLAMIYAH KALIDAWIR",
+        "MIS MAMBAUL HIKAM",
+        "MIS MIFTAHUL HUDA KALIDAWIR",
+        "MIS MIFTAHUL ULUM REJOSARI",
+        "MIS MUHAMMADIYAH PAGERSARI",
+        "MIS NURUL IMAN KARANGTALUN",
+        "MIS NURUL ULUM TUNGGANGRI",
+        "MIS PANCA HIDAYAH",
+        "MIS RIYADLOTUL UQUL JOHO",
+        "MIS ROUDLOTUL MUTA'ALLIMIN",
+        "MIS ROUDLOTUT THOLIBIN",
+        "MIS SUKOREJO KULON",
+        "MIS TARBIYATUSSIBYAN TANJUNG"
+      ],
+      "KKMI 2 (Sendang, Gondang, Pagerwojo, Karangrejo)": [
+        "MIN 2 TULUNGAGUNG",
+        "MIS AL FALAH KARANGREJO",
+        "MIS AL ISHLAH TIUDAN",
+        "MIS BUSTANUL ULUM NOTOREJO",
+        "MIS MIFTAHUL FALAH SUKOREJO",
+        "MIS MIFTAHUL HUDA BANYUURIP",
+        "MIS MIFTAHUL HUDA DONO",
+        "MIS PSM SUKOWIYONO",
+        "MIS TERPADU ASH SHOLIH",
+        "MIS UNGGULAN MABADI' SAYYIDIL UMMAH SAMAR PAGERWOJO"
+      ],
+      "KKMI 3 (Ngunut, Sumbergempol, Pucanglaban)": [
+        "MIN 3 TULUNGAGUNG",
+        "MIS 'AISYIYAH NGUNUT",
+        "MIS AL HIDAYAH DEMUK",
+        "MIS AL IFADAH KALIWUNGU",
+        "MIS AL-QUR'AN JABALKAT SAMBIJAJAR",
+        "MIS BAITURROHMAN GILANG",
+        "MIS BENDILJATI WETAN",
+        "MIS BUSTANUTH THOLIBIN SUMBERDADAP",
+        "MIS DARUL ULUM SAMBIROBYONG",
+        "MIS HIDAYATUL MUBTADIIN WATES",
+        "MIS MAFATIHUL ULUM BALESONO",
+        "MIS MAMBAUL HUDA PUCANGLABAN",
+        "MIS MIFTAHUL HUDA KARANGSONO",
+        "MIS MIFTAHUL HUDA PANDANSARI",
+        "MIS MODERN MUTIARA IMAN NGUNUT",
+        "MIS MUHAMMADIYAH JUNJUNG",
+        "MIS NAHDLATUL ULAMA TERPADU SUMBERDADI",
+        "MIS NURUL IMAN PULOSARI",
+        "MIS NURUL ISLAM MIRIGAMBAR",
+        "MIS PODOREJO",
+        "MIS PSM MIRIGAMBAR",
+        "MIS RIYADLOTUL UQUL DOROAMPEL",
+        "MIS ROUDLOTUL ULUM JABALSARI",
+        "MIS TARBIYATUL ATHFAL PULOTONDO",
+        "MIS THORIQUL HUDA KROMASAN",
+        "MIS WAHID HASYIM SAMBIJAJAR"
+      ],
+      "KKMI 4 (Ngantru, Kedungwaru, Tulungagung)": [
+        "MIN 4 TULUNGAGUNG",
+        "MIS AL MA'ARIF GENDINGAN",
+        "MIS DARUL HUDA POJOK",
+        "MIS FATHUL HUDA PUCUNG",
+        "MIS HIDAAYATUT THULLAAB",
+        "MIS HIDAYATUL MUBTADIIN PAKEL NGANTRU",
+        "MIS ISLAMIYAH PINGGIRSARI",
+        "MIS MIFTAHUL HUDA KEPUHGEMBOL",
+        "MIS MODERN SAKTI PERMATAHATI IBU",
+        "MIS PLUS AL ISTIGHOTSAH",
+        "MIS PROGRESIF AL HUDA KETANON",
+        "MIS PSM PADANGAN",
+        "MIS ROUDLOTUS SALAFIYAH",
+        "MIS SUNAN GIRI BORO",
+        "MIS UNGGULAN AL FALAH SIMO"
+      ],
+      "KKMI 5 (Rejotangan)": [
+        "MIN 5 TULUNGAGUNG",
+        "MIS AL GHOZALI PANJEREJO",
+        "MIS AL HUDA KARANGSARI",
+        "MIS AL WATHONIYAH",
+        "MIS ARROSIDIYAH",
+        "MIS DARUL ULUM REJOTANGAN",
+        "MIS DARUSSALAM 01 ARIYOJEDING",
+        "MIS DARUSSALAM 02 ARIYOJEDING",
+        "MIS DARUSSALAM BLIMBING",
+        "MIS IRSYADUSH SHIBYAN 01",
+        "MIS IRSYADUSH SHIBYAN 02",
+        "MIS IRSYADUT THOLIBIN",
+        "MIS MANBA'UL 'ULUM BUNTARAN",
+        "MIS MIFTAHUL HUDA BANJAREJO",
+        "MIS MIFTAHUL ULUM REJOTANGAN",
+        "MIS NAHDLATUL ULAMA KARANGSARI",
+        "MIS PSM SUMBERAGUNG",
+        "MIS PSM TANEN",
+        "MIS ROUDLOTUT THOLIBIN BANJAREJO",
+        "MIS SABILUL MUHTADIN PAKISREJO",
+        "MIS TARBIYATUL ISLAMIYAH"
+      ],
+      "KKMI 6 (Campurdarat, Boyolangu, Tanggunggunung)": [
+        "MIN 6 TULUNGAGUNG",
+        "MIS AL HIKMAH BOYOLANGU",
+        "MIS AL WATHONIYAH BAKALAN",
+        "MIS DARUSSALAM NGENTRONG",
+        "MIS MA'DINUL 'ULUM CAMPURDARAT",
+        "MIS SAINS & ALAM ULUL ALBAB MARON BOYOLANGU",
+        "MIS SUNAN AMPEL BONO",
+        "MIS TARBIYATUSSIBYAN BOYOLANGU",
+        "MIS UMMUL AKHYAR CAMPURDARAT"
+      ],
+      "KKMI 7 (Pakel, Bandung, Besuki)": [
+        "MIN 7 TULUNGAGUNG",
+        "MIS AFANDI WATESKROYO",
+        "MIS AL AZHAAR BANDUNG",
+        "MIS AL FALAH NGEBONG",
+        "MIS ASWAJA BESUKI",
+        "MIS BAITUR ROHMAN BANTENGAN",
+        "MIS BAITURROHMAN SUWALUH",
+        "MIS JATI SALAM GOMBANG",
+        "MIS MIFTAHUL HUDA TANGGULKUNDUNG",
+        "MIS MIFTAHUL ULUM BONO PAKEL",
+        "MIS MUHAMMADIYAH BESUKI",
+        "MIS MUHAMMADIYAH PLUS SUWARU",
+        "MIS NU NURUL ULUM PAKEL",
+        "MIS NURUL DHOLAM TAMBAN",
+        "MIS NURUL HUDA NGEPEH",
+        "MIS PSM TALUNKULON",
+        "MIS SANAN PAKEL"
+      ]
+    };
+
+    const REQUIRED_ADMIN_PIN = "menyanyi porseni";
+    const STORAGE_KEY_URL = "porseni_lagu_gas_url";
+    const STORAGE_KEY_LOCAL_DB = "porseni_lagu_local_records";
+    const STORAGE_KEY_LOCAL_SET = "porseni_lagu_local_settings";
+
+    let appState = {
+      gasUrl: localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_APPS_SCRIPT_URL,
+      isAdminUnlocked: false,
+      adminPin: "",
+      isOpen: true,
+      settings: {
+        upload_open: "true",
+        deadline_iso: "",
+        closed_message: "Mohon maaf, batas waktu pengumpulan berkas lagu Menyanyi Islami PORSENI MI Kabupaten Tulungagung 2026 telah berakhir atau ditutup sementara oleh Panitia.",
+        event_title: "PORSENI MI Kabupaten Tulungagung 2026",
+        event_subtitle: "Portal Resmi Pengumpulan Berkas Lagu / Musik Iringan Peserta Tingkat Kabupaten Tulungagung",
+        logo_url: ""
+      },
+      submissions: [],
+      filteredSubmissions: [],
+      audioCache: {},
+      currentTrackIndex: -1,
+      selectedAudioFile: null,
+      selectedAudioObjectUrl: null,
+      logoClickCount: 0
+    };
+
+    function buildStandardFileName(nomorUrut, kategori, judulLagu, kkmAsal, lembagaAsal, namaPeserta, ext = "mp3") {
+      const cleanStr = (s) => String(s || "").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ").trim();
+      const cleanNo = cleanStr(nomorUrut);
+      const cleanKat = cleanStr(kategori);
+      const cleanJudul = cleanStr(judulLagu);
+      const kkmShortMatch = String(kkmAsal || "").match(/^(KKMI\s*\d+)/i);
+      const cleanKKM = kkmShortMatch ? kkmShortMatch[1].toUpperCase() : cleanStr(kkmAsal);
+      const cleanLembaga = cleanStr(lembagaAsal).toUpperCase();
+      const cleanNama = cleanStr(namaPeserta).toUpperCase();
+      const cleanExt = String(ext || "mp3").replace(/^\./, "").toLowerCase();
+
+      const parts = [];
+      if (cleanNo) parts.push(cleanNo);
+      parts.push(cleanKat, cleanJudul, cleanKKM, cleanLembaga, cleanNama);
+      return `${parts.join("_")}.${cleanExt}`;
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-600 text-white",
+        error: "bg-rose-600 text-white",
+        info: "bg-slate-800 text-white"
+      };
+      toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2.5 transition-all transform translate-y-2 opacity-0 pointer-events-auto`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove("translate-y-2", "opacity-0"));
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    function formatWaktuID(isoString) {
+      if (!isoString) return "-";
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return isoString;
+      return d.toLocaleDateString("id-ID", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      }) + " WIB";
+    }
+
+    function isRecentlyUploaded(isoString) {
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return false;
+      return (Date.now() - d.getTime()) / 60000 <= 120;
+    }
+
+    function initKKMAndLembagaSelectors() {
+      const kkmSelect = document.getElementById("kkmAsal");
+      const adminFilterKKM = document.getElementById("adminFilterKKM");
+      const lembagaSelect = document.getElementById("lembagaAsal");
+      const manualWrap = document.getElementById("manualLembagaWrap");
+      const manualInput = document.getElementById("lembagaManual");
+
+      Object.keys(MASTER_KKM_TULUNGAGUNG).forEach(kkm => {
+        const opt1 = document.createElement("option");
+        opt1.value = kkm;
+        opt1.textContent = kkm;
+        kkmSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = kkm;
+        opt2.textContent = kkm;
+        adminFilterKKM.appendChild(opt2);
+      });
+
+      kkmSelect.addEventListener("change", () => {
+        const chosenKKM = kkmSelect.value;
+        lembagaSelect.innerHTML = "";
+        manualWrap.classList.add("hidden");
+        manualInput.required = false;
+
+        if (!chosenKKM) {
+          lembagaSelect.disabled = true;
+          lembagaSelect.innerHTML = `<option value="">-- Pilih KKM Terlebih Dahulu --</option>`;
+          return;
+        }
+
+        lembagaSelect.disabled = false;
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "-- Pilih Nama Madrasah / Lembaga --";
+        lembagaSelect.appendChild(placeholder);
+
+        const schools = MASTER_KKM_TULUNGAGUNG[chosenKKM] || [];
+        schools.forEach(school => {
+          const opt = document.createElement("option");
+          opt.value = school;
+          opt.textContent = school;
+          lembagaSelect.appendChild(opt);
+        });
+
+        const otherOpt = document.createElement("option");
+        otherOpt.value = "__MANUAL__";
+        otherOpt.textContent = "+ Lainnya (Ketik Nama Lembaga Manual)";
+        lembagaSelect.appendChild(otherOpt);
+      });
+
+      lembagaSelect.addEventListener("change", () => {
+        if (lembagaSelect.value === "__MANUAL__") {
+          manualWrap.classList.remove("hidden");
+          manualInput.required = true;
+          manualInput.focus();
+        } else {
+          manualWrap.classList.add("hidden");
+          manualInput.required = false;
+        }
+      });
+    }
+
+    function initAudioFilePicker() {
+      const dropZone = document.getElementById("dropZone");
+      const fileInput = document.getElementById("audioFileInput");
+      const previewBox = document.getElementById("localPreviewBox");
+      const audioPreview = document.getElementById("localAudioPreview");
+      const removeBtn = document.getElementById("removeSelectedFileBtn");
+
+      dropZone.addEventListener("click", () => fileInput.click());
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("border-coral-600", "bg-rose-100/60");
+      });
+      dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("border-coral-600", "bg-rose-100/60");
+      });
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("border-coral-600", "bg-rose-100/60");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleChosenAudio(e.dataTransfer.files[0]);
+        }
+      });
+
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files && fileInput.files[0]) {
+          handleChosenAudio(fileInput.files[0]);
+        }
+      });
+
+      removeBtn.addEventListener("click", () => {
+        appState.selectedAudioFile = null;
+        if (appState.selectedAudioObjectUrl) {
+          URL.revokeObjectURL(appState.selectedAudioObjectUrl);
+          appState.selectedAudioObjectUrl = null;
+        }
+        fileInput.value = "";
+        audioPreview.src = "";
+        previewBox.classList.add("hidden");
+        dropZone.classList.remove("hidden");
+      });
+    }
+
+    function handleChosenAudio(file) {
+      const maxBytes = 25 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        showToast("Ukuran berkas melebihi batas maksimal 25 MB!", "error");
+        return;
+      }
+      if (!file.type.startsWith("audio/") && !/\.(mp3|wav|m4a|ogg|aac)$/i.test(file.name)) {
+        showToast("Format file harus berupa audio (MP3, WAV, M4A, OGG, AAC).", "error");
+        return;
+      }
+
+      appState.selectedAudioFile = file;
+      if (appState.selectedAudioObjectUrl) URL.revokeObjectURL(appState.selectedAudioObjectUrl);
+      appState.selectedAudioObjectUrl = URL.createObjectURL(file);
+
+      document.getElementById("selectedFileName").textContent = file.name;
+      document.getElementById("selectedFileSize").textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB • ${file.type || "audio"}`;
+      document.getElementById("localAudioPreview").src = appState.selectedAudioObjectUrl;
+      document.getElementById("localPreviewBox").classList.remove("hidden");
+      document.getElementById("dropZone").classList.add("hidden");
+    }
+
+    let countdownInterval = null;
+    function applyPortalStatusUI() {
+      const s = appState.settings;
+      if (s.event_title) document.getElementById("headerEventTitle").textContent = s.event_title;
+      if (s.event_subtitle) document.getElementById("headerEventSubtitle").textContent = s.event_subtitle;
+      if (s.logo_url) {
+        const logoImg = document.getElementById("officialLogoImg");
+        logoImg.src = s.logo_url;
+        logoImg.classList.remove("hidden");
+        document.getElementById("fallbackLogoSvg").classList.add("hidden");
+      }
+
+      let openNow = String(s.upload_open).toLowerCase() === "true";
+      if (openNow && s.deadline_iso) {
+        const dl = new Date(s.deadline_iso);
+        if (!isNaN(dl.getTime()) && new Date() > dl) {
+          openNow = false;
+        }
+      }
+      appState.isOpen = openNow;
+
+      const badge = document.getElementById("portalStatusBadge");
+      const closedScreen = document.getElementById("portalClosedScreen");
+      const formContainer = document.getElementById("uploadFormContainer");
+      const closedMsgEl = document.getElementById("portalClosedMessage");
+
+      if (openNow) {
+        badge.className = "mt-1 inline-flex items-center gap-1.5 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-white animate-ping"></span><span>DIBUKA</span>`;
+        closedScreen.classList.add("hidden");
+        formContainer.classList.remove("hidden");
+      } else {
+        badge.className = "mt-1 inline-flex items-center gap-1.5 bg-slate-900 text-rose-300 text-xs font-bold px-3 py-1 rounded-full shadow-sm";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>DITUTUP</span>`;
+        closedScreen.classList.remove("hidden");
+        formContainer.classList.add("hidden");
+        closedMsgEl.textContent = s.closed_message || "Pengumpulan berkas lagu telah ditutup oleh Panitia.";
+      }
+
+      if (countdownInterval) clearInterval(countdownInterval);
+      const cdText = document.getElementById("countdownText");
+      if (openNow && s.deadline_iso) {
+        const targetTime = new Date(s.deadline_iso).getTime();
+        const updateCd = () => {
+          const diff = targetTime - Date.now();
+          if (diff <= 0) {
+            clearInterval(countdownInterval);
+            applyPortalStatusUI();
+            return;
+          }
+          const hrs = Math.floor(diff / 3600000);
+          const mins = Math.floor((diff % 3600000) / 60000);
+          const secs = Math.floor((diff % 60000) / 1000);
+          cdText.textContent = `Sisa waktu: ${hrs}j ${mins}m ${secs}d`;
+        };
+        updateCd();
+        countdownInterval = setInterval(updateCd, 1000);
+      } else {
+        cdText.textContent = openNow ? "Siap menerima berkas" : "Batas waktu berakhir";
+      }
+    }
+
+    async function loadInitialStatus() {
+      if (!appState.gasUrl) {
+        document.getElementById("demoModeBanner").classList.remove("hidden");
+        const savedSet = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_SET) || "null");
+        if (savedSet) appState.settings = { ...appState.settings, ...savedSet };
+        appState.submissions = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_DB) || "[]");
+        applyPortalStatusUI();
+        return;
+      }
+
+      document.getElementById("demoModeBanner").classList.add("hidden");
+      try {
+        const res = await fetch(`${appState.gasUrl}?action=getStatus`);
+        const json = await res.json();
+        if (json.status === "success" && json.settings) {
+          appState.settings = { ...appState.settings, ...json.settings };
+          applyPortalStatusUI();
+        }
+      } catch (err) {
+        applyPortalStatusUI();
+      }
+    }
+
+    function initUploadFormSubmission() {
+      const form = document.getElementById("songUploadForm");
+      const namaInput = document.getElementById("namaPeserta");
+      const manualInput = document.getElementById("lembagaManual");
+
+      namaInput.addEventListener("input", () => {
+        const pos = namaInput.selectionStart;
+        namaInput.value = namaInput.value.toUpperCase();
+        namaInput.setSelectionRange(pos, pos);
+      });
+
+      manualInput.addEventListener("input", () => {
+        const pos = manualInput.selectionStart;
+        manualInput.value = manualInput.value.toUpperCase();
+        manualInput.setSelectionRange(pos, pos);
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (!appState.isOpen) {
+          showToast("Portal pengumpulan lagu sudah ditutup.", "error");
+          return;
+        }
+        if (!appState.selectedAudioFile) {
+          showToast("Silakan pilih berkas lagu terlebih dahulu.", "error");
+          return;
+        }
+
+        const namaPeserta = namaInput.value.trim().toUpperCase();
+        const kategori = document.querySelector('input[name="kategori"]:checked').value;
+        const kkmAsal = document.getElementById("kkmAsal").value;
+        const lembagaVal = document.getElementById("lembagaAsal").value;
+        const lembagaAsal = (lembagaVal === "__MANUAL__"
+          ? manualInput.value.trim()
+          : lembagaVal).toUpperCase();
+        const judulLagu = document.querySelector('input[name="judulLagu"]:checked').value;
+
+        if (!lembagaAsal) {
+          showToast("Nama lembaga asal wajib diisi.", "error");
+          return;
+        }
+
+        const btn = document.getElementById("submitUploadBtn");
+        const progWrap = document.getElementById("uploadProgressWrap");
+        const progBar = document.getElementById("uploadProgressBar");
+        const progPct = document.getElementById("uploadProgressPercent");
+        const progLabel = document.getElementById("uploadProgressLabel");
+
+        btn.disabled = true;
+        btn.classList.add("opacity-60");
+        progWrap.classList.remove("hidden");
+        progBar.style.width = "25%";
+        progPct.textContent = "25%";
+        progLabel.textContent = "Membaca berkas audio...";
+
+        try {
+          const base64Full = await fileToBase64(appState.selectedAudioFile);
+          const base64Data = base64Full.split(",")[1];
+
+          progBar.style.width = "60%";
+          progPct.textContent = "60%";
+          progLabel.textContent = "Mengirim & menyimpan berkas lagu...";
+
+          let savedRecord = null;
+
+          if (appState.gasUrl) {
+            const response = await fetch(appState.gasUrl, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "uploadSong",
+                namaPeserta,
+                kategori,
+                kkmAsal,
+                lembagaAsal,
+                judulLagu,
+                fileNameOriginal: appState.selectedAudioFile.name,
+                mimeType: appState.selectedAudioFile.type || "audio/mpeg",
+                base64Data
+              })
+            });
+            const result = await response.json();
+            if (result.status !== "success") {
+              throw new Error(result.message || "Gagal mengunggah berkas.");
+            }
+            savedRecord = result.record;
+          } else {
+            await new Promise(r => setTimeout(r, 500));
+            const extMatch = appState.selectedAudioFile.name.match(/\.([a-zA-Z0-9]+)$/);
+            const ext = extMatch ? extMatch[1].toLowerCase() : "mp3";
+            const finalFileName = buildStandardFileName("", kategori, judulLagu, kkmAsal, lembagaAsal, namaPeserta, ext);
+            const localId = "LOCAL-" + Date.now();
+
+            savedRecord = {
+              id: localId,
+              timestamp: new Date().toISOString(),
+              namaPeserta,
+              kategori,
+              kkmAsal,
+              lembagaAsal,
+              judulLagu,
+              namaFileDrive: finalFileName,
+              fileId: localId,
+              fileUrl: "#",
+              ukuranKB: Math.round(appState.selectedAudioFile.size / 1024),
+              tipeAudio: appState.selectedAudioFile.type || "audio/mpeg",
+              nomorUrut: "",
+              localBase64: base64Full
+            };
+
+            const existing = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_DB) || "[]");
+            existing.unshift(savedRecord);
+            localStorage.setItem(STORAGE_KEY_LOCAL_DB, JSON.stringify(existing));
+            appState.submissions = existing;
+          }
+
+          progBar.style.width = "100%";
+          progPct.textContent = "100%";
+          progLabel.textContent = "Selesai! Berkas tersimpan.";
+
+          document.getElementById("receiptCard").classList.remove("hidden");
+          document.getElementById("receiptTime").textContent = formatWaktuID(savedRecord.timestamp);
+          document.getElementById("receiptName").textContent = savedRecord.namaPeserta;
+          document.getElementById("receiptCat").textContent = savedRecord.kategori;
+          document.getElementById("receiptSchool").textContent = savedRecord.lembagaAsal;
+          document.getElementById("receiptKKM").textContent = savedRecord.kkmAsal;
+          document.getElementById("receiptSong").textContent = savedRecord.judulLagu;
+
+          showToast("Alhamdulillah! Berkas lagu berhasil dikirim & disimpan.", "success");
+
+          form.reset();
+          document.getElementById("removeSelectedFileBtn").click();
+          document.getElementById("lembagaAsal").disabled = true;
+          document.getElementById("lembagaAsal").innerHTML = `<option value="">-- Pilih KKM Terlebih Dahulu --</option>`;
+          document.getElementById("manualLembagaWrap").classList.add("hidden");
+
+        } catch (err) {
+          showToast(err.message || "Terjadi kesalahan saat mengunggah.", "error");
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove("opacity-60");
+          setTimeout(() => {
+            progWrap.classList.add("hidden");
+            progBar.style.width = "0%";
+          }, 2000);
+        }
+      });
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function initSecretAdminAccess() {
+      const pinModal = document.getElementById("adminPinModal");
+      const pinInput = document.getElementById("adminPinInput");
+      const pinError = document.getElementById("pinErrorText");
+
+      const openPinModal = () => {
+        if (appState.isAdminUnlocked) {
+          switchToAdminView();
+          return;
+        }
+        pinError.classList.add("hidden");
+        pinInput.value = "";
+        pinModal.classList.remove("hidden");
+        setTimeout(() => pinInput.focus(), 100);
+      };
+
+      document.getElementById("secretAdminFooterBtn").addEventListener("click", openPinModal);
+
+      document.getElementById("secretLogoTrigger").addEventListener("click", () => {
+        appState.logoClickCount++;
+        if (appState.logoClickCount >= 3) {
+          appState.logoClickCount = 0;
+          openPinModal();
+        }
+        setTimeout(() => { appState.logoClickCount = 0; }, 1500);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+          e.preventDefault();
+          openPinModal();
+        }
+      });
+
+      document.getElementById("closePinModalBtn").addEventListener("click", () => {
+        pinModal.classList.add("hidden");
+      });
+
+      document.getElementById("togglePinVisibilityBtn").addEventListener("click", () => {
+        pinInput.type = pinInput.type === "password" ? "text" : "password";
+      });
+
+      document.getElementById("adminPinForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const entered = pinInput.value.trim();
+        if (entered.toLowerCase() !== REQUIRED_ADMIN_PIN) {
+          pinError.classList.remove("hidden");
+          pinInput.focus();
+          return;
+        }
+        appState.isAdminUnlocked = true;
+        appState.adminPin = entered;
+        pinModal.classList.add("hidden");
+        showToast("Selamat datang di Dashboard Admin PORSENI!", "success");
+        switchToAdminView();
+      });
+
+      document.getElementById("exitAdminBtn").addEventListener("click", () => {
+        document.getElementById("adminDashboardView").classList.add("hidden");
+        document.getElementById("participantView").classList.remove("hidden");
+      });
+    }
+
+    async function switchToAdminView() {
+      document.getElementById("participantView").classList.add("hidden");
+      document.getElementById("adminDashboardView").classList.remove("hidden");
+      await loadAdminData();
+    }
+
+    async function loadAdminData() {
+      if (!appState.gasUrl) {
+        appState.submissions = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_DB) || "[]");
+        renderAdminDashboard();
+        return;
+      }
+
+      try {
+        showToast("Memuat data dari Google Spreadsheet...", "info");
+        const res = await fetch(`${appState.gasUrl}?action=getAdminData&pin=${encodeURIComponent(appState.adminPin)}`);
+        const json = await res.json();
+        if (json.status === "success") {
+          appState.submissions = (json.items || []).map(item => {
+            const extMatch = String(item.namaFileDrive || "").match(/\.([a-zA-Z0-9]+)$/);
+            const ext = extMatch ? extMatch[1].toLowerCase() : "mp3";
+            const nomor = item.nomorUrut || "";
+            return {
+              ...item,
+              nomorUrut: nomor,
+              namaPeserta: String(item.namaPeserta || "").toUpperCase(),
+              namaFileDrive: buildStandardFileName(nomor, item.kategori, item.judulLagu, item.kkmAsal, item.lembagaAsal, item.namaPeserta, ext)
+            };
+          });
+          appState.settings = { ...appState.settings, ...(json.settings || {}) };
+          if (json.folderUrl) {
+            const linkEl = document.getElementById("openDriveFolderLink");
+            linkEl.href = json.folderUrl;
+            linkEl.classList.remove("hidden");
+          }
+          renderAdminDashboard();
+        } else {
+          showToast(json.message || "Gagal memuat data admin.", "error");
+        }
+      } catch (err) {
+        showToast("Gagal terhubung ke Google Apps Script.", "error");
+      }
+    }
+
+    function renderAdminDashboard() {
+      const items = appState.submissions;
+
+      const total = items.length;
+      const putra = items.filter(x => x.kategori === "Putra").length;
+      const putri = items.filter(x => x.kategori === "Putri").length;
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statPutra").textContent = putra;
+      document.getElementById("statPutri").textContent = putri;
+      document.getElementById("notifSummaryBadge").textContent = `${total} Berkas Terkumpul`;
+
+      const isOpen = String(appState.settings.upload_open).toLowerCase() === "true";
+      const toggle = document.getElementById("adminPortalOpenToggle");
+      const toggleLabel = document.getElementById("adminToggleLabel");
+      toggle.checked = isOpen;
+      toggleLabel.textContent = isOpen ? "PORTAL DIBUKA" : "PORTAL DITUTUP";
+      toggleLabel.className = isOpen ? "text-xs font-extrabold text-emerald-700" : "text-xs font-extrabold text-rose-700";
+
+      document.getElementById("adminDeadlineInput").value = appState.settings.deadline_iso
+        ? appState.settings.deadline_iso.slice(0, 16)
+        : "";
+      document.getElementById("adminClosedMsgInput").value = appState.settings.closed_message || "";
+
+      const feed = document.getElementById("recentUploadsFeed");
+      if (items.length === 0) {
+        feed.innerHTML = `<p class="text-xs text-slate-500 py-1 px-2">Belum ada berkas lagu yang masuk.</p>`;
+      } else {
+        feed.innerHTML = items.slice(0, 8).map((item, idx) => {
+          const isNew = idx === 0 || isRecentlyUploaded(item.timestamp);
+          return `
+            <div class="shrink-0 w-64 bg-slate-50 hover:bg-rose-50/60 border ${isNew ? 'border-coral-300 ring-2 ring-coral-500/10' : 'border-slate-200'} rounded-2xl p-3.5 transition">
+              <div class="flex items-center justify-between gap-1 mb-1.5">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isNew ? 'bg-coral-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                  ${isNew ? 'BARUSAN UPLOAD' : 'SUDAH UPLOAD'}
+                </span>
+                <span class="text-[10px] text-slate-400">${formatWaktuID(item.timestamp)}</span>
+              </div>
+              <p class="font-bold text-xs text-slate-800 truncate">${item.namaPeserta} (${item.kategori})</p>
+              <p class="text-[11px] text-slate-600 truncate">${item.lembagaAsal}</p>
+              <p class="text-[11px] font-semibold text-coral-700 truncate mt-1">♪ ${item.judulLagu}</p>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const matrix = document.getElementById("kkmMatrixGrid");
+      matrix.innerHTML = Object.keys(MASTER_KKM_TULUNGAGUNG).map(kkmFull => {
+        const shortName = kkmFull.split("(")[0].trim();
+        const kkmItems = items.filter(x => x.kkmAsal.startsWith(shortName));
+        const hasPA = kkmItems.some(x => x.kategori === "Putra");
+        const hasPI = kkmItems.some(x => x.kategori === "Putri");
+        const cardStyle = (hasPA && hasPI)
+          ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+          : (hasPA || hasPI)
+            ? "bg-amber-50 border-amber-300 text-amber-900"
+            : "bg-slate-50 border-slate-200 text-slate-500";
+
+        return `
+          <div class="min-w-0 rounded-2xl border p-2.5 text-center ${cardStyle}">
+            <div class="font-extrabold text-xs truncate">${shortName}</div>
+            <div class="flex justify-center gap-1.5 mt-1.5 text-[10px] font-bold">
+              <span class="px-1.5 py-0.5 rounded shrink-0 ${hasPA ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500'}">PA ${hasPA ? '✓' : '×'}</span>
+              <span class="px-1.5 py-0.5 rounded shrink-0 ${hasPI ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500'}">PI ${hasPI ? '✓' : '×'}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      applyAdminTableFilters();
+    }
+
+    window.saveParticipantOrderNumber = async function(id, sourceType) {
+      const inputEl = document.getElementById(`orderInput_${sourceType}_${id}`);
+      const btnEl = document.getElementById(`orderBtn_${sourceType}_${id}`);
+      if (!inputEl) return;
+
+      const newNomor = inputEl.value.trim();
+      const idxInMain = appState.submissions.findIndex(x => x.id === id);
+      if (idxInMain === -1) return;
+
+      const targetItem = appState.submissions[idxInMain];
+      const extMatch = String(targetItem.namaFileDrive || "").match(/\.([a-zA-Z0-9]+)$/);
+      const ext = extMatch ? extMatch[1].toLowerCase() : "mp3";
+      const updatedFileName = buildStandardFileName(
+        newNomor,
+        targetItem.kategori,
+        targetItem.judulLagu,
+        targetItem.kkmAsal,
+        targetItem.lembagaAsal,
+        targetItem.namaPeserta,
+        ext
+      );
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "...";
+      }
+
+      try {
+        if (appState.gasUrl) {
+          const res = await fetch(appState.gasUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "updateOrderNumber",
+              pin: appState.adminPin,
+              id: id,
+              nomorUrut: newNomor
+            })
+          });
+          const json = await res.json();
+          if (json.status !== "success") {
+            throw new Error(json.message || "Gagal menyimpan nomor urut.");
+          }
+          appState.submissions[idxInMain].nomorUrut = newNomor;
+          appState.submissions[idxInMain].namaFileDrive = json.namaFileDrive || updatedFileName;
+        } else {
+          appState.submissions[idxInMain].nomorUrut = newNomor;
+          appState.submissions[idxInMain].namaFileDrive = updatedFileName;
+          localStorage.setItem(STORAGE_KEY_LOCAL_DB, JSON.stringify(appState.submissions));
+        }
+
+        if (appState.audioCache[targetItem.fileId]) {
+          appState.audioCache[targetItem.fileId].fileName = appState.submissions[idxInMain].namaFileDrive;
+        }
+
+        showToast(
+          newNomor
+            ? `No. Urut "${newNomor}" disimpan & nama file diperbarui!`
+            : "No. Urut dikosongkan & nama file disesuaikan!",
+          "success"
+        );
+        applyAdminTableFilters();
+      } catch (err) {
+        showToast(err.message || "Gagal memperbarui nomor urut.", "error");
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "OK";
+        }
+      }
+    };
+
+    function applyAdminTableFilters() {
+      const q = document.getElementById("adminSearchInput").value.toLowerCase().trim();
+      const fKKM = document.getElementById("adminFilterKKM").value;
+      const fKat = document.getElementById("adminFilterKategori").value;
+      const fLagu = document.getElementById("adminFilterLagu").value;
+
+      const filtered = appState.submissions.filter(item => {
+        if (fKKM && item.kkmAsal !== fKKM) return false;
+        if (fKat && item.kategori !== fKat) return false;
+        if (fLagu && item.judulLagu !== fLagu) return false;
+        if (q) {
+          const hay = `${item.nomorUrut || ""} ${item.namaPeserta} ${item.lembagaAsal} ${item.kkmAsal} ${item.judulLagu} ${item.namaFileDrive}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      appState.filteredSubmissions = filtered;
+      const tbody = document.getElementById("adminSongsTableBody");
+      const mobileCards = document.getElementById("adminSongsMobileCards");
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400 text-xs">Tidak ada berkas lagu yang sesuai filter.</td></tr>`;
+        mobileCards.innerHTML = `<p class="py-6 text-center text-slate-400 text-xs">Tidak ada berkas lagu yang sesuai filter.</p>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const kkmShort = item.kkmAsal.split("(")[0].trim();
+        const isPlaying = appState.currentTrackIndex === idx && !document.getElementById("masterAdminAudio").paused;
+        const safeNomor = String(item.nomorUrut || "").replace(/"/g, "&quot;");
+        return `
+          <tr class="hover:bg-rose-50/40 transition ${isPlaying ? 'bg-rose-50/80' : ''}">
+            <td class="py-3.5 px-3 font-bold text-slate-500 text-xs">${idx + 1}</td>
+            <td class="py-3.5 px-3">
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="orderInput_desk_${item.id}" value="${safeNomor}" placeholder="No..."
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();saveParticipantOrderNumber('${item.id}','desk');}"
+                  class="w-16 px-2 py-1.5 rounded-lg border border-slate-300 focus:border-coral-600 outline-none text-xs font-bold text-center text-slate-800 bg-white" />
+                <button type="button" id="orderBtn_desk_${item.id}" onclick="saveParticipantOrderNumber('${item.id}','desk')"
+                  class="bg-slate-800 hover:bg-coral-600 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition shrink-0" title="Simpan Nomor Urut">
+                  OK
+                </button>
+              </div>
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="font-bold text-slate-800 text-xs sm:text-sm uppercase">${item.namaPeserta}</div>
+              <div class="text-[11px] text-slate-500">${item.lembagaAsal}</div>
+            </td>
+            <td class="py-3.5 px-3">
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${item.kategori === 'Putra' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700'}">
+                ${item.kategori}
+              </span>
+              <div class="text-[11px] font-semibold text-slate-600 mt-1">${kkmShort}</div>
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="font-bold text-coral-700 text-xs sm:text-sm">♪ ${item.judulLagu}</div>
+              <div class="text-[11px] font-mono text-slate-600 break-all mt-0.5 bg-slate-50 px-2 py-1 rounded border border-slate-200/70">${item.namaFileDrive}</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">${item.ukuranKB ? (item.ukuranKB / 1024).toFixed(2) + ' MB' : ''}</div>
+            </td>
+            <td class="py-3.5 px-3 text-[11px] text-slate-500 whitespace-nowrap">
+              ${formatWaktuID(item.timestamp)}
+            </td>
+            <td class="py-3.5 px-3 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="playTrackByIndex(${idx})"
+                  class="coral-hero hover:opacity-90 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 transition">
+                  <i data-lucide="play" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>Putar</span>
+                </button>
+                <button type="button" onclick="downloadSingleTrack(${idx})"
+                  class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 transition" title="Unduh Berkas Peserta Ini">
+                  <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>Unduh</span>
+                </button>
+                <button type="button" onclick="deleteTrackById('${item.id}')"
+                  class="bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 p-1.5 rounded-xl transition" title="Hapus Berkas">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      mobileCards.innerHTML = filtered.map((item, idx) => {
+        const kkmShort = item.kkmAsal.split("(")[0].trim();
+        const isPlaying = appState.currentTrackIndex === idx && !document.getElementById("masterAdminAudio").paused;
+        const safeNomor = String(item.nomorUrut || "").replace(/"/g, "&quot;");
+        return `
+          <div class="rounded-2xl border ${isPlaying ? 'border-coral-400 bg-rose-50/60' : 'border-slate-200 bg-slate-50/50'} p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-[10px] font-extrabold text-slate-500">#${idx + 1}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.kategori === 'Putra' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700'}">${item.kategori}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">${kkmShort}</span>
+                </div>
+                <h4 class="font-bold text-sm text-slate-800 break-words uppercase">${item.namaPeserta}</h4>
+                <p class="text-xs text-slate-600 break-words">${item.lembagaAsal}</p>
+              </div>
+              <button type="button" onclick="deleteTrackById('${item.id}')"
+                class="p-2 rounded-xl bg-white border border-slate-200 text-slate-400 hover:text-rose-600 shrink-0" title="Hapus">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200 flex items-center justify-between gap-2">
+              <label for="orderInput_mob_${item.id}" class="text-xs font-bold text-slate-700 shrink-0">No. Urut Tampil:</label>
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="orderInput_mob_${item.id}" value="${safeNomor}" placeholder="Kosong"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();saveParticipantOrderNumber('${item.id}','mob');}"
+                  class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-coral-600 outline-none text-xs font-bold text-center text-slate-800" />
+                <button type="button" id="orderBtn_mob_${item.id}" onclick="saveParticipantOrderNumber('${item.id}','mob')"
+                  class="bg-slate-800 hover:bg-coral-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition shrink-0">
+                  Simpan
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 space-y-1">
+              <div class="font-bold text-xs text-coral-700">♪ ${item.judulLagu}</div>
+              <div class="text-[11px] font-mono text-slate-500 break-all">${item.namaFileDrive}</div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1">
+                <span>${formatWaktuID(item.timestamp)}</span>
+                <span>${item.ukuranKB ? (item.ukuranKB / 1024).toFixed(2) + ' MB' : ''}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="playTrackByIndex(${idx})"
+                class="coral-hero text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5">
+                <i data-lucide="play" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Putar Lagu</span>
+              </button>
+              <button type="button" onclick="downloadSingleTrack(${idx})"
+                class="bg-emerald-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Unduh File</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    async function fetchAudioBlobForItem(item) {
+      if (appState.audioCache[item.fileId]) {
+        appState.audioCache[item.fileId].fileName = item.namaFileDrive;
+        return appState.audioCache[item.fileId];
+      }
+
+      if (item.localBase64) {
+        const res = await fetch(item.localBase64);
+        const blob = await res.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        const cached = { objectUrl, blob, fileName: item.namaFileDrive };
+        appState.audioCache[item.fileId] = cached;
+        return cached;
+      }
+
+      const res = await fetch(`${appState.gasUrl}?action=getAudioBase64&pin=${encodeURIComponent(appState.adminPin)}&fileId=${encodeURIComponent(item.fileId)}`);
+      const json = await res.json();
+      if (json.status !== "success") {
+        throw new Error(json.message || "Gagal memuat berkas audio dari Google Drive.");
+      }
+
+      const byteChars = atob(json.base64);
+      const byteNumbers = new Array(byteChars.length);
+      for (let i = 0; i < byteChars.length; i++) {
+        byteNumbers[i] = byteChars.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: json.mimeType || "audio/mpeg" });
+      const objectUrl = URL.createObjectURL(blob);
+      const cached = { objectUrl, blob, fileName: item.namaFileDrive || json.fileName };
+      appState.audioCache[item.fileId] = cached;
+      return cached;
+    }
+
+    window.playTrackByIndex = async function(idx) {
+      const item = appState.filteredSubmissions[idx];
+      if (!item) return;
+
+      const audioEl = document.getElementById("masterAdminAudio");
+      const titleEl = document.getElementById("playerTrackTitle");
+      const metaEl = document.getElementById("playerTrackMeta");
+      const pillEl = document.getElementById("playerStatusPill");
+      const playBtn = document.getElementById("playerPlayPauseBtn");
+
+      appState.currentTrackIndex = idx;
+      const prefixNo = item.nomorUrut ? `[No. ${item.nomorUrut}] ` : "";
+      titleEl.textContent = `${prefixNo}${item.judulLagu} — ${item.namaPeserta} (${item.kategori})`;
+      metaEl.textContent = `${item.lembagaAsal} • ${item.kkmAsal}`;
+      pillEl.textContent = "Memuat audio...";
+      pillEl.className = "text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full";
+
+      try {
+        const cached = await fetchAudioBlobForItem(item);
+        audioEl.src = cached.objectUrl;
+        await audioEl.play();
+        playBtn.disabled = false;
+        document.getElementById("playerPrevBtn").disabled = idx <= 0;
+        document.getElementById("playerNextBtn").disabled = idx >= appState.filteredSubmissions.length - 1;
+        pillEl.textContent = "Sedang Diputar";
+        pillEl.className = "text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full";
+        updatePlayerPlayIcon(true);
+        applyAdminTableFilters();
+      } catch (err) {
+        pillEl.textContent = "Gagal Memutar";
+        pillEl.className = "text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full";
+        showToast(err.message || "Gagal memutar audio.", "error");
+      }
+    };
+
+    function updatePlayerPlayIcon(isPlaying) {
+      const btn = document.getElementById("playerPlayPauseBtn");
+      btn.innerHTML = isPlaying
+        ? `<i data-lucide="pause" class="w-5 h-5"></i>`
+        : `<i data-lucide="play" class="w-5 h-5"></i>`;
+      lucide.createIcons();
+    }
+
+    function formatSeconds(sec) {
+      if (!isFinite(sec)) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function initMasterAudioPlayerControls() {
+      const audioEl = document.getElementById("masterAdminAudio");
+      const playBtn = document.getElementById("playerPlayPauseBtn");
+      const seekBar = document.getElementById("playerSeekBar");
+      const curTimeEl = document.getElementById("playerCurrentTime");
+      const durTimeEl = document.getElementById("playerDuration");
+
+      playBtn.addEventListener("click", () => {
+        if (audioEl.paused) {
+          audioEl.play();
+          updatePlayerPlayIcon(true);
+        } else {
+          audioEl.pause();
+          updatePlayerPlayIcon(false);
+        }
+      });
+
+      audioEl.addEventListener("timeupdate", () => {
+        curTimeEl.textContent = formatSeconds(audioEl.currentTime);
+        if (audioEl.duration) {
+          seekBar.value = (audioEl.currentTime / audioEl.duration) * 100;
+        }
+      });
+
+      audioEl.addEventListener("loadedmetadata", () => {
+        durTimeEl.textContent = formatSeconds(audioEl.duration);
+      });
+
+      audioEl.addEventListener("ended", () => {
+        updatePlayerPlayIcon(false);
+        document.getElementById("playerStatusPill").textContent = "Selesai";
+      });
+
+      seekBar.addEventListener("input", () => {
+        if (audioEl.duration) {
+          audioEl.currentTime = (seekBar.value / 100) * audioEl.duration;
+        }
+      });
+
+      document.getElementById("playerPrevBtn").addEventListener("click", () => {
+        if (appState.currentTrackIndex > 0) playTrackByIndex(appState.currentTrackIndex - 1);
+      });
+
+      document.getElementById("playerNextBtn").addEventListener("click", () => {
+        if (appState.currentTrackIndex < appState.filteredSubmissions.length - 1) playTrackByIndex(appState.currentTrackIndex + 1);
+      });
+    }
+
+    window.downloadSingleTrack = async function(idx) {
+      const item = appState.filteredSubmissions[idx];
+      if (!item) return;
+
+      try {
+        showToast(`Menyiapkan unduhan: ${item.namaFileDrive}...`, "info");
+        const cached = await fetchAudioBlobForItem(item);
+        const a = document.createElement("a");
+        a.href = cached.objectUrl;
+        a.download = item.namaFileDrive;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast("Unduhan dimulai!", "success");
+      } catch (err) {
+        if (item.fileUrl && item.fileUrl !== "#") {
+          window.open(item.fileUrl, "_blank");
+        } else {
+          showToast("Gagal mengunduh berkas.", "error");
+        }
+      }
+    };
+
+    async function downloadAllAsZip() {
+      const list = appState.filteredSubmissions.length > 0 ? appState.filteredSubmissions : appState.submissions;
+      if (list.length === 0) {
+        showToast("Tidak ada berkas lagu untuk diunduh.", "error");
+        return;
+      }
+
+      const modal = document.getElementById("zipProgressModal");
+      const statusText = document.getElementById("zipStatusText");
+      const progBar = document.getElementById("zipProgressBar");
+
+      modal.classList.remove("hidden");
+      progBar.style.width = "5%";
+
+      try {
+        const zip = new JSZip();
+        const folder = zip.folder("Berkas Lagu Menyanyi Islami Porseni Kabupaten");
+
+        for (let i = 0; i < list.length; i++) {
+          const item = list[i];
+          const pct = Math.round(((i + 1) / list.length) * 85);
+          statusText.textContent = `Mengambil berkas (${i + 1}/${list.length}): ${item.namaFileDrive}`;
+          progBar.style.width = `${pct}%`;
+
+          const cached = await fetchAudioBlobForItem(item);
+          folder.file(item.namaFileDrive, cached.blob);
+        }
+
+        statusText.textContent = "Mengompres seluruh berkas menjadi file ZIP...";
+        progBar.style.width = "95%";
+
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        const zipUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement("a");
+        a.href = zipUrl;
+        a.download = "Berkas Lagu Menyanyi Islami Porseni Kabupaten.zip";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(zipUrl), 10000);
+
+        progBar.style.width = "100%";
+        showToast(`Berhasil mengunduh ${list.length} berkas lagu dalam 1 folder ZIP!`, "success");
+      } catch (err) {
+        showToast("Gagal membuat arsip ZIP: " + err.message, "error");
+      } finally {
+        setTimeout(() => modal.classList.add("hidden"), 800);
+      }
+    }
+
+    function exportSubmissionsCsv() {
+      const list = appState.submissions;
+      if (list.length === 0) {
+        showToast("Belum ada data untuk diekspor.", "error");
+        return;
+      }
+      const headers = ["No", "No Urut Tampil", "Waktu Upload", "Nama Peserta", "Kategori", "KKM Asal", "Lembaga Asal", "Judul Lagu", "Nama File Drive", "Link Drive"];
+      const rows = list.map((item, i) => [
+        i + 1,
+        `"${item.nomorUrut || ""}"`,
+        formatWaktuID(item.timestamp),
+        `"${item.namaPeserta}"`,
+        item.kategori,
+        `"${item.kkmAsal}"`,
+        `"${item.lembagaAsal}"`,
+        `"${item.judulLagu}"`,
+        `"${item.namaFileDrive}"`,
+        item.fileUrl || ""
+      ]);
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("
+");
+      const a = document.createElement("a");
+      a.href = encodeURI(csvContent);
+      a.download = "Rekap_Lagu_Menyanyi_Islami_PORSENI_2026.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    window.deleteTrackById = async function(id) {
+      if (!confirm("Yakin ingin menghapus data dan berkas lagu peserta ini?")) return;
+
+      if (!appState.gasUrl) {
+        appState.submissions = appState.submissions.filter(x => x.id !== id);
+        localStorage.setItem(STORAGE_KEY_LOCAL_DB, JSON.stringify(appState.submissions));
+        renderAdminDashboard();
+        showToast("Berkas lokal berhasil dihapus.", "success");
+        return;
+      }
+
+      try {
+        const res = await fetch(appState.gasUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "deleteEntry",
+            pin: appState.adminPin,
+            id: id
+          })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          showToast("Berkas berhasil dihapus dari Spreadsheet & Drive.", "success");
+          await loadAdminData();
+        } else {
+          showToast(json.message || "Gagal menghapus.", "error");
+        }
+      } catch (err) {
+        showToast("Kesalahan jaringan saat menghapus.", "error");
+      }
+    };
+
+    function initAdminControlHandlers() {
+      const toggle = document.getElementById("adminPortalOpenToggle");
+      const toggleLabel = document.getElementById("adminToggleLabel");
+
+      toggle.addEventListener("change", () => {
+        toggleLabel.textContent = toggle.checked ? "PORTAL DIBUKA" : "PORTAL DITUTUP";
+        toggleLabel.className = toggle.checked ? "text-xs font-extrabold text-emerald-700" : "text-xs font-extrabold text-rose-700";
+      });
+
+      document.getElementById("saveAdminSettingsBtn").addEventListener("click", async () => {
+        const uploadOpen = toggle.checked ? "true" : "false";
+        const dlVal = document.getElementById("adminDeadlineInput").value;
+        const deadlineIso = dlVal ? new Date(dlVal).toISOString() : "";
+        const closedMsg = document.getElementById("adminClosedMsgInput").value.trim();
+
+        appState.settings.upload_open = uploadOpen;
+        appState.settings.deadline_iso = deadlineIso;
+        if (closedMsg) appState.settings.closed_message = closedMsg;
+
+        if (!appState.gasUrl) {
+          localStorage.setItem(STORAGE_KEY_LOCAL_SET, JSON.stringify(appState.settings));
+          applyPortalStatusUI();
+          showToast("Pengaturan portal & batas waktu disimpan!", "success");
+          return;
+        }
+
+        try {
+          const res = await fetch(appState.gasUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "updateSettings",
+              pin: appState.adminPin,
+              upload_open: uploadOpen,
+              deadline_iso: deadlineIso,
+              closed_message: closedMsg
+            })
+          });
+          const json = await res.json();
+          if (json.status === "success") {
+            applyPortalStatusUI();
+            showToast("Pengaturan berhasil disimpan ke Spreadsheet!", "success");
+          } else {
+            showToast(json.message || "Gagal menyimpan pengaturan.", "error");
+          }
+        } catch (err) {
+          showToast("Gagal menghubungi server.", "error");
+        }
+      });
+
+      const apiModal = document.getElementById("apiConfigModal");
+      document.getElementById("openApiConfigModalBtn").addEventListener("click", () => {
+        document.getElementById("appsScriptUrlInput").value = appState.gasUrl;
+        apiModal.classList.remove("hidden");
+      });
+      document.getElementById("closeApiConfigBtn").addEventListener("click", () => {
+        apiModal.classList.add("hidden");
+      });
+      document.getElementById("saveAppsScriptUrlBtn").addEventListener("click", async () => {
+        const newUrl = document.getElementById("appsScriptUrlInput").value.trim();
+        appState.gasUrl = newUrl;
+        localStorage.setItem(STORAGE_KEY_URL, newUrl);
+        apiModal.classList.add("hidden");
+        showToast("URL Google Apps Script disimpan!", "success");
+        await loadInitialStatus();
+        await loadAdminData();
+      });
+
+      ["adminSearchInput", "adminFilterKKM", "adminFilterKategori", "adminFilterLagu"].forEach(id => {
+        document.getElementById(id).addEventListener("input", applyAdminTableFilters);
+        document.getElementById(id).addEventListener("change", applyAdminTableFilters);
+      });
+
+      document.getElementById("refreshAdminBtn").addEventListener("click", loadAdminData);
+      document.getElementById("downloadAllZipBtn").addEventListener("click", downloadAllAsZip);
+      document.getElementById("exportCsvBtn").addEventListener("click", exportSubmissionsCsv);
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      lucide.createIcons();
+      initKKMAndLembagaSelectors();
+      initAudioFilePicker();
+      initUploadFormSubmission();
+      initSecretAdminAccess();
+      initMasterAudioPlayerControls();
+      initAdminControlHandlers();
+
+      await loadInitialStatus();
+    });
+  </script>
+</body>
+</html>
