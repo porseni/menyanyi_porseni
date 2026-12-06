@@ -72,9 +72,22 @@
       background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
       background-size: 22px 22px;
     }
-    /* Logo Transparan Tanpa Bingkai dengan Efek Glow/Shadow Menyatu Header */
-    .logo-transparent-blend {
-      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
+    /* Efek Logo Transparan Tanpa Background Putih & Menyatu Elegan dengan Header */
+    .logo-transparent-fx {
+      background: transparent !important;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.38)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.42));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .logo-transparent-fx:hover {
+      transform: scale(1.06) translateY(-2px);
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 22px rgba(251, 191, 36, 0.55));
+    }
+    @keyframes floatAura {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 0.72; }
+    }
+    .logo-aura-glow {
+      animation: floatAura 4s ease-in-out infinite;
     }
     input, select, textarea {
       max-width: 100%;
@@ -83,7 +96,7 @@
     input[type="datetime-local"] {
       display: block;
       width: 100%;
-      min-height: 42px;
+      min-height: 44px;
     }
     input[type="range"].audio-seek {
       -webkit-appearance: none;
@@ -106,7 +119,6 @@
       margin-top: -5px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
-    /* Animasi Equalizer Kekinian saat Audio Diputar */
     @keyframes eqBar {
       0%, 100% { height: 4px; }
       50% { height: 16px; }
@@ -139,22 +151,27 @@
   <!-- HEADER / HERO BANNER MODERN -->
   <header class="coral-hero text-white relative overflow-hidden shadow-lg">
     <div class="islamic-pattern absolute inset-0 pointer-events-none"></div>
-    <!-- Ornamen Cahaya Modern -->
     <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-rose-950/30 blur-3xl pointer-events-none"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 relative z-10">
       <div class="flex flex-col md:flex-row items-center gap-5 sm:gap-7 text-center md:text-left">
 
-        <!-- LOGO TRANSPARAN TANPA BINGKAI MENYATU DENGAN HEADER (Ketuk 3x untuk Akses Admin) -->
+        <!-- LOGO TRANSPARAN TANPA BINGKAI & TANPA BACKGROUND PUTIH (Ketuk 3x untuk Akses Admin) -->
         <div id="secretLogoTrigger" role="button" tabindex="0" aria-label="Logo PORSENI MI Kabupaten Tulungagung 2026"
-          class="relative shrink-0 cursor-pointer select-none group flex items-center justify-center">
+          class="relative shrink-0 cursor-pointer select-none group flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36">
+          <!-- Cahaya Aura Lembut di Belakang Logo Transparan -->
+          <div class="logo-aura-glow absolute inset-2 rounded-full bg-gradient-to-tr from-amber-300/35 via-white/30 to-rose-200/25 blur-xl pointer-events-none"></div>
+
           <img id="officialLogoImg"
+            crossorigin="anonymous"
             src="https://lh3.googleusercontent.com/d/1iaPFxQM-3T5vFzTOXSdwnuHt-zs8Kxei"
             alt="Logo PORSENI MI Kabupaten Tulungagung 2026"
-            class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 object-contain bg-transparent logo-transparent-blend transition-transform duration-300 group-hover:scale-105"
+            class="relative z-10 w-full h-full object-contain bg-transparent logo-transparent-fx"
+            onload="makeLogoBackgroundTransparent(this)"
             onerror="handleLogoError(this)" />
-          <svg id="fallbackLogoSvg" viewBox="0 0 120 120" class="hidden w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 logo-transparent-blend" xmlns="http://www.w3.org/2000/svg">
+
+          <svg id="fallbackLogoSvg" viewBox="0 0 120 120" class="hidden relative z-10 w-full h-full logo-transparent-fx" xmlns="http://www.w3.org/2000/svg">
             <circle cx="60" cy="60" r="54" fill="#059669" stroke="#FBBF24" stroke-width="4"/>
             <text x="60" y="56" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="14" fill="#FFFFFF">PORSENI MI</text>
             <text x="60" y="75" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="10" fill="#FDE047">TULUNGAGUNG</text>
@@ -174,7 +191,7 @@
             Portal Resmi Pengumpulan Berkas Lagu / Musik Iringan Peserta Tingkat Kabupaten Tulungagung
           </p>
 
-          <!-- Pill Info Pelaksanaan Kekinian (Selaras Referensi Web PORSENI) -->
+          <!-- Pill Info Pelaksanaan -->
           <div class="mt-3.5 flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-medium text-white/95">
             <span class="inline-flex items-center gap-1.5 bg-black/15 backdrop-blur-sm border border-white/15 px-3 py-1 rounded-full">
               <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -210,7 +227,7 @@
     <!-- =================================================================== -->
     <section id="participantView" class="space-y-6">
 
-      <!-- Bilah Navigasi Fitur Kekinian (Tab Unggah Lagu vs Cek Status KKM) -->
+      <!-- Bilah Navigasi Tab Peserta -->
       <div class="flex flex-wrap items-center justify-between gap-3 bg-white/85 backdrop-blur-md p-2 rounded-2xl border border-rose-100 shadow-sm">
         <div class="grid grid-cols-2 sm:inline-flex gap-1.5 w-full sm:w-auto">
           <button type="button" id="tabBtnUpload" onclick="switchParticipantTab('upload')"
@@ -228,17 +245,6 @@
         <div class="hidden md:flex items-center gap-2 text-xs text-slate-500 pr-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span>Cabang Seni: <strong>Menyanyi Islami (PA &amp; PI)</strong></span>
-        </div>
-      </div>
-
-      <!-- Banner Informasi Koneksi -->
-      <div id="demoModeBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-3">
-        <div class="p-2 bg-amber-100 text-amber-700 rounded-xl shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        </div>
-        <div class="text-xs sm:text-sm text-amber-900 min-w-0">
-          <p class="font-bold">Database Google Spreadsheet Belum Dihubungkan</p>
-          <p class="text-amber-800 mt-0.5 leading-relaxed">Saat ini berjalan di penyimpanan lokal browser. Panitia dapat menempel URL Google Apps Script (<code class="break-all">/exec</code>) di dalam kode <code>index.html</code> atau melalui <strong>Dashboard Admin &rarr; Database</strong>.</p>
         </div>
       </div>
 
@@ -397,7 +403,7 @@
                   <p class="text-xs text-slate-500 mt-1">Format didukung: MP3, WAV, M4A, OGG, AAC (Maksimal 25 MB)</p>
                 </div>
 
-                <!-- Preview Audio Sebelum Kirim + Deteksi Durasi Otomatis -->
+                <!-- Preview Audio Sebelum Kirim -->
                 <div id="localPreviewBox" class="hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
@@ -437,7 +443,7 @@
             </form>
           </div>
 
-          <!-- Kolom Kanan (4/12): Petunjuk Pengumpulan & E-Receipt Bukti Unggah -->
+          <!-- Kolom Kanan (4/12): Petunjuk Pengumpulan & Tanda Bukti Unggah -->
           <div class="lg:col-span-4 min-w-0 space-y-6">
             <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 sm:p-6 space-y-4">
               <div class="flex items-center gap-2.5">
@@ -466,7 +472,7 @@
               </ul>
             </div>
 
-            <!-- Kartu E-Receipt Tanda Bukti Unggah Berhasil -->
+            <!-- Kartu Tanda Bukti Unggah Berhasil -->
             <div id="receiptCard" class="hidden bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl shadow-xl p-5 sm:p-6 space-y-3">
               <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center shrink-0">
@@ -494,13 +500,13 @@
         </div>
       </div>
 
-      <!-- SUB-TAB B: CEK STATUS SETORAN KKM (FITUR KEKINIAN REAL-TIME UNTUK PESERTA/KKM) -->
+      <!-- SUB-TAB B: CEK STATUS SETORAN KKM (RIWAYAT LAGU YANG SUDAH DITERIMA) -->
       <div id="participantRecapSubView" class="hidden space-y-6">
         <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-base sm:text-lg font-bold text-slate-800">Status Setoran Lagu per KKM</h2>
-              <p class="text-xs text-slate-500">Pantau kelengkapan berkas lagu Putra &amp; Putri yang sudah masuk ke database panitia.</p>
+              <p class="text-xs text-slate-500">Daftar peserta yang berkas lagunya telah diterima oleh Panitia Kabupaten.</p>
             </div>
             <button type="button" id="refreshPublicRecapBtn"
               class="bg-rose-50 hover:bg-rose-100 text-coral-700 text-xs font-bold px-3.5 py-2 rounded-xl border border-rose-200 flex items-center gap-1.5 transition">
@@ -509,10 +515,8 @@
             </button>
           </div>
 
-          <!-- Matriks KKM Publik -->
           <div id="publicKkmMatrixGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
 
-          <!-- Filter Pencarian Publik -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
             <input type="text" id="publicSearchInput" placeholder="Cari nama peserta atau madrasah..."
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-coral-500 outline-none" />
@@ -521,7 +525,6 @@
             </select>
           </div>
 
-          <!-- Daftar Peserta Terverifikasi (Read-Only) -->
           <div id="publicRecapList" class="divide-y divide-slate-100 border border-slate-100 rounded-2xl overflow-hidden">
             <p class="py-8 text-center text-xs text-slate-400">Memuat data setoran...</p>
           </div>
@@ -535,8 +538,8 @@
     <!-- =================================================================== -->
     <section id="adminDashboardView" class="hidden space-y-6">
 
-      <!-- Top Bar Admin -->
-      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <!-- Top Bar Admin (Tanpa Tombol Database) -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-12 h-12 rounded-2xl coral-hero flex items-center justify-center shadow-lg shrink-0">
             <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
@@ -550,16 +553,12 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
-          <button type="button" id="refreshAdminBtn" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition">
+        <div class="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto shrink-0">
+          <button type="button" id="refreshAdminBtn" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
             <span>Segarkan</span>
           </button>
-          <button type="button" id="openApiConfigModalBtn" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold px-3 py-2.5 rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            <span>Database</span>
-          </button>
-          <button type="button" id="exitAdminBtn" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <button type="button" id="exitAdminBtn" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             <span>Keluar</span>
           </button>
@@ -585,10 +584,11 @@
         </div>
       </div>
 
-      <!-- Statistik & Kontrol Batas Waktu Upload -->
+      <!-- Statistik & Kontrol Batas Waktu Upload (RAPI, LEGA, TANPA TERPOTONG) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-        <div class="lg:col-span-4 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 flex flex-col justify-between gap-4">
+        <!-- Kartu Kiri (4/12): Rekapitulasi & Download ZIP -->
+        <div class="lg:col-span-4 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 sm:p-6 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
               <svg class="w-4 h-4 text-coral-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
@@ -610,7 +610,7 @@
             </div>
           </div>
 
-          <div class="space-y-2 pt-1">
+          <div class="space-y-2.5 pt-1">
             <button type="button" id="downloadAllZipBtn"
               class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 17 15 14"/></svg>
@@ -624,8 +624,9 @@
           </div>
         </div>
 
-        <div class="lg:col-span-8 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 flex flex-col justify-between gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Kartu Kanan (8/12): Kontrol Buka / Tutup Portal & Batas Waktu (Susunan Vertikal Penuh & Rapi) -->
+        <div class="lg:col-span-8 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-100">
             <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2 min-w-0">
               <svg class="w-4 h-4 text-coral-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span>Kontrol Buka / Tutup Portal &amp; Batas Waktu Upload</span>
@@ -638,20 +639,28 @@
             </label>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <div class="md:col-span-5 min-w-0">
-              <label for="adminDeadlineInput" class="block text-xs font-bold text-slate-600 mb-1.5">
-                Batas Waktu Otomatis (Opsional)
-              </label>
+          <div class="space-y-4">
+            <!-- Baris 1: Batas Waktu Otomatis -->
+            <div class="min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="adminDeadlineInput" class="block text-xs font-bold text-slate-700">
+                  Batas Waktu Otomatis (Opsional)
+                </label>
+                <button type="button" id="clearDeadlineBtn" class="text-[11px] font-semibold text-rose-600 hover:underline">
+                  Kosongkan Batas Waktu
+                </button>
+              </div>
               <input type="datetime-local" id="adminDeadlineInput"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-white focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none" />
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 bg-slate-50/60 focus:bg-white focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition" />
             </div>
-            <div class="md:col-span-7 min-w-0">
-              <label for="adminClosedMsgInput" class="block text-xs font-bold text-slate-600 mb-1.5">
+
+            <!-- Baris 2: Pesan Saat Portal Ditutup (Textarea Penuh Agar Tidak Terpotong) -->
+            <div class="min-w-0">
+              <label for="adminClosedMsgInput" class="block text-xs font-bold text-slate-700 mb-1.5">
                 Pesan Saat Portal Ditutup
               </label>
-              <input type="text" id="adminClosedMsgInput" placeholder="Pesan penutupan untuk peserta..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-white focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none h-[42px]" />
+              <textarea id="adminClosedMsgInput" rows="2" placeholder="Ketik pesan pemberitahuan saat portal pengumpulan ditutup..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 bg-slate-50/60 focus:bg-white focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition resize-none leading-relaxed"></textarea>
             </div>
           </div>
 
@@ -681,7 +690,7 @@
         <div id="kkmMatrixGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
       </div>
 
-      <!-- Pemutar Audio Web Terintegrasi (Test / Play Lagu Tanpa Kendala) -->
+      <!-- Pemutar Audio Web Terintegrasi -->
       <div class="bg-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-xl border border-slate-800 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
@@ -720,17 +729,12 @@
         <audio id="masterAdminAudio" class="hidden"></audio>
       </div>
 
-      <!-- Daftar Berkas Lagu Peserta (Dengan Kolom Nomor Urut Khusus Admin) -->
+      <!-- Daftar Berkas Lagu Terkumpul (Tanpa Lencana Keterangan Format File) -->
       <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 overflow-hidden">
         <div class="p-5 border-b border-slate-100 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-bold text-base text-slate-800">Daftar Berkas Lagu Terkumpul</h3>
-              <p class="text-xs text-slate-500">Isi kolom <strong>No. Urut</strong> untuk memperbarui nama file secara otomatis (kosongkan jika tanpa nomor urut).</p>
-            </div>
-            <span class="text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full">
-              Format: [No Urut_]Putra/Putri_Judul_KKM_Lembaga_NAMA
-            </span>
+          <div>
+            <h3 class="font-bold text-base text-slate-800">Daftar Berkas Lagu Terkumpul</h3>
+            <p class="text-xs text-slate-500">Isi kolom <strong>No. Urut Tampil</strong> untuk memperbarui nama berkas peserta secara otomatis.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -784,7 +788,7 @@
 
   </main>
 
-  <!-- FOOTER DENGAN TANDA KHUSUS AKSES ADMIN (MUDAH DIKETUK DI IPAD, HP & DESKTOP) -->
+  <!-- FOOTER DENGAN TANDA KHUSUS AKSES ADMIN -->
   <footer class="bg-white border-t border-rose-100 py-5 px-4 mt-10">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
       <p>&copy; 2026 Panitia PORSENI MI Kabupaten Tulungagung — Cabang Menyanyi Islami.</p>
@@ -836,35 +840,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: KONFIGURASI URL GOOGLE APPS SCRIPT / SPREADSHEET -->
-  <div id="apiConfigModal" class="fixed inset-0 z-[9999] hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <h3 class="font-bold text-base text-slate-800 flex items-center gap-2 min-w-0">
-          <svg class="w-5 h-5 text-coral-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-          <span class="truncate">Koneksi Database Google Spreadsheet</span>
-        </h3>
-        <button type="button" id="closeApiConfigBtn" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <p class="text-xs text-slate-600 leading-relaxed">
-        Tempel URL Web App <strong>Google Apps Script</strong> (<code class="break-all">https://script.google.com/macros/s/.../exec</code>) agar seluruh unggahan peserta langsung tersimpan ke Spreadsheet dan folder Drive <strong>Berkas Lagu Menyanyi Islami Porseni Kabupaten</strong>.
-      </p>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">URL Web App Google Apps Script (/exec)</label>
-        <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:border-coral-600 outline-none" />
-      </div>
-      <div class="flex justify-end gap-2">
-        <button type="button" id="saveAppsScriptUrlBtn" class="w-full sm:w-auto coral-hero text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow">
-          Simpan &amp; Hubungkan
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 3: PROGRESS DOWNLOAD ZIP SELURUH FOLDER -->
+  <!-- MODAL 2: PROGRESS DOWNLOAD ZIP SELURUH FOLDER -->
   <div id="zipProgressModal" class="fixed inset-0 z-[9999] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center space-y-4">
       <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto animate-bounce">
@@ -885,6 +861,89 @@
   <!-- JAVASCRIPT LOGIC                                                      -->
   <!-- ===================================================================== -->
   <script>
+    /**
+     * Menghapus background putih pada logo secara otomatis menggunakan Canvas Flood-Fill
+     * dari tepi luar gambar sehingga menjadi transparan 100% dan menyatu dengan header.
+     */
+    function makeLogoBackgroundTransparent(imgEl) {
+      if (!imgEl || imgEl.dataset.processedTransparent === "1") return;
+      try {
+        const w = imgEl.naturalWidth;
+        const h = imgEl.naturalHeight;
+        if (!w || !h) return;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(imgEl, 0, 0);
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+        const visited = new Uint8Array(w * h);
+        const stack = [];
+
+        const isNearWhite = (idx) => {
+          const r = data[idx];
+          const g = data[idx + 1];
+          const b = data[idx + 2];
+          const a = data[idx + 3];
+          return a > 0 && r >= 232 && g >= 232 && b >= 232;
+        };
+
+        // Mulai flood-fill dari 4 sudut dan seluruh tepi luar gambar
+        for (let x = 0; x < w; x++) {
+          stack.push(x, (h - 1) * w + x);
+        }
+        for (let y = 0; y < h; y++) {
+          stack.push(y * w, y * w + (w - 1));
+        }
+
+        while (stack.length > 0) {
+          const p = stack.pop();
+          if (visited[p]) continue;
+          visited[p] = 1;
+
+          const idx = p * 4;
+          if (!isNearWhite(idx)) continue;
+
+          // Ubah piksel latar belakang menjadi transparan
+          data[idx + 3] = 0;
+
+          const x = p % w;
+          const y = (p - x) / w;
+          if (x > 0) stack.push(p - 1);
+          if (x < w - 1) stack.push(p + 1);
+          if (y > 0) stack.push(p - w);
+          if (y < h - 1) stack.push(p + w);
+        }
+
+        // Haluskan tepi transisi (anti-aliasing) agar pinggiran logo mulus tanpa gerigi putih
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const p = y * w + x;
+            const idx = p * 4;
+            if (data[idx + 3] > 0 && isNearWhite(idx)) {
+              const hasTransparentNeighbor =
+                data[(p - 1) * 4 + 3] === 0 ||
+                data[(p + 1) * 4 + 3] === 0 ||
+                data[(p - w) * 4 + 3] === 0 ||
+                data[(p + w) * 4 + 3] === 0;
+              if (hasTransparentNeighbor) {
+                data[idx + 3] = 90;
+              }
+            }
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        imgEl.dataset.processedTransparent = "1";
+        imgEl.src = canvas.toDataURL("image/png");
+      } catch (err) {
+        // Jika browser membatasi pembacaan piksel lintas-domain, tetap tampil dengan efek drop-shadow
+      }
+    }
+
     function handleLogoError(imgEl) {
       if (!imgEl.dataset.triedFallback) {
         imgEl.dataset.triedFallback = "1";
@@ -1039,7 +1098,7 @@
     const STORAGE_KEY_LOCAL_SET = "porseni_lagu_local_settings";
 
     let appState = {
-      gasUrl: localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_APPS_SCRIPT_URL,
+      gasUrl: DEFAULT_APPS_SCRIPT_URL || localStorage.getItem(STORAGE_KEY_URL) || "",
       isAdminUnlocked: false,
       adminPin: "",
       isOpen: true,
@@ -1119,7 +1178,6 @@
       return (Date.now() - d.getTime()) / 60000 <= 120;
     }
 
-    // SWITCH TAB HALAMAN PESERTA (UNGGAH LAGU vs CEK STATUS SETORAN KKM)
     window.switchParticipantTab = async function(tab) {
       const btnUp = document.getElementById("tabBtnUpload");
       const btnRec = document.getElementById("tabBtnRecap");
@@ -1364,6 +1422,7 @@
       if (s.event_subtitle) document.getElementById("headerEventSubtitle").textContent = s.event_subtitle;
       if (s.logo_url) {
         const logoImg = document.getElementById("officialLogoImg");
+        logoImg.dataset.processedTransparent = "0";
         logoImg.src = s.logo_url;
         logoImg.classList.remove("hidden");
         document.getElementById("fallbackLogoSvg").classList.add("hidden");
@@ -1421,7 +1480,6 @@
 
     async function loadInitialStatus() {
       if (!appState.gasUrl) {
-        document.getElementById("demoModeBanner").classList.remove("hidden");
         const savedSet = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_SET) || "null");
         if (savedSet) appState.settings = { ...appState.settings, ...savedSet };
         appState.submissions = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_DB) || "[]");
@@ -1429,7 +1487,6 @@
         return;
       }
 
-      document.getElementById("demoModeBanner").classList.add("hidden");
       try {
         const res = await fetch(`${appState.gasUrl}?action=getStatus`);
         const json = await res.json();
@@ -1622,9 +1679,6 @@
       });
     }
 
-    // =====================================================================
-    // AKSES ADMIN TERSEMBUNYI ANTI-GAGAL UNTUK IPAD, HP & DESKTOP
-    // =====================================================================
     function initSecretAdminAccess() {
       const pinModal = document.getElementById("adminPinModal");
       const pinInput = document.getElementById("adminPinInput");
@@ -1641,17 +1695,15 @@
         setTimeout(() => pinInput.focus(), 120);
       };
 
-      // 1. Tombol Tanda Khusus Not Balok (♪) di Footer (1x ketuk langsung buka modal PIN)
       const footerBtn = document.getElementById("secretAdminFooterBtn");
       footerBtn.addEventListener("click", (e) => {
         e.preventDefault();
         openPinModal();
       });
 
-      // 2. Ketuk 3x pada Logo Transparan (Menggunakan timestamp array agar tahan double-tap iPad)
       const logoTrigger = document.getElementById("secretLogoTrigger");
       let tapTimestamps = [];
-      logoTrigger.addEventListener("pointerup", (e) => {
+      logoTrigger.addEventListener("pointerup", () => {
         const now = Date.now();
         tapTimestamps = tapTimestamps.filter(t => now - t < 1800);
         tapTimestamps.push(now);
@@ -1661,7 +1713,6 @@
         }
       });
 
-      // 3. Shortcut Keyboard Ctrl + Shift + A
       document.addEventListener("keydown", (e) => {
         if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
           e.preventDefault();
@@ -1669,7 +1720,6 @@
         }
       });
 
-      // 4. Mendukung parameter URL ?admin=1 atau #admin
       if (window.location.hash === "#admin" || new URLSearchParams(window.location.search).get("admin") === "1") {
         setTimeout(openPinModal, 300);
       }
@@ -2311,6 +2361,11 @@
         toggleLabel.className = toggle.checked ? "text-xs font-extrabold text-emerald-700" : "text-xs font-extrabold text-rose-700";
       });
 
+      document.getElementById("clearDeadlineBtn").addEventListener("click", () => {
+        document.getElementById("adminDeadlineInput").value = "";
+        showToast("Kolom batas waktu dikosongkan. Klik Simpan Pengaturan Waktu untuk menerapkan.", "info");
+      });
+
       document.getElementById("saveAdminSettingsBtn").addEventListener("click", async () => {
         const uploadOpen = toggle.checked ? "true" : "false";
         const dlVal = document.getElementById("adminDeadlineInput").value;
@@ -2350,24 +2405,6 @@
         } catch (err) {
           showToast("Gagal menghubungi server.", "error");
         }
-      });
-
-      const apiModal = document.getElementById("apiConfigModal");
-      document.getElementById("openApiConfigModalBtn").addEventListener("click", () => {
-        document.getElementById("appsScriptUrlInput").value = appState.gasUrl;
-        apiModal.classList.remove("hidden");
-      });
-      document.getElementById("closeApiConfigBtn").addEventListener("click", () => {
-        apiModal.classList.add("hidden");
-      });
-      document.getElementById("saveAppsScriptUrlBtn").addEventListener("click", async () => {
-        const newUrl = document.getElementById("appsScriptUrlInput").value.trim();
-        appState.gasUrl = newUrl;
-        localStorage.setItem(STORAGE_KEY_URL, newUrl);
-        apiModal.classList.add("hidden");
-        showToast("URL Google Apps Script disimpan!", "success");
-        await loadInitialStatus();
-        await loadAdminData();
       });
 
       ["adminSearchInput", "adminFilterKKM", "adminFilterKategori", "adminFilterLagu"].forEach(id => {
