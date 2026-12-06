@@ -8,13 +8,16 @@
   <meta http-equiv="Expires" content="0" />
   <title>Pengumpulan Lagu Menyanyi Islami — PORSENI MI Kabupaten Tulungagung 2026</title>
 
+  <!-- Font Selaras Web PORSENI MI Kabupaten Tulungagung -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- JSZip untuk Unduh Semua Lagu dalam 1 Folder ZIP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
     tailwind.config = {
@@ -44,7 +47,10 @@
   </script>
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      touch-action: manipulation;
+    }
     html, body {
       max-width: 100%;
       overflow-x: hidden;
@@ -53,77 +59,138 @@
       color: #1E293B;
       -webkit-text-size-adjust: 100%;
     }
-    h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
-    .coral-hero { background: linear-gradient(135deg, #BE123C 0%, #E11D48 48%, #EA580C 100%); }
-    .coral-card-shadow { box-shadow: 0 12px 32px -8px rgba(225, 29, 72, 0.13), 0 4px 12px -2px rgba(15, 23, 42, 0.05); }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+    .coral-hero {
+      background: linear-gradient(135deg, #BE123C 0%, #E11D48 48%, #EA580C 100%);
+    }
+    .coral-card-shadow {
+      box-shadow: 0 12px 32px -8px rgba(225, 29, 72, 0.13), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    }
     .islamic-pattern {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
       background-size: 22px 22px;
     }
-    input, select, textarea { max-width: 100%; min-width: 0; }
-    input[type="datetime-local"] { display: block; width: 100%; min-height: 42px; }
-    input[type="range"].audio-seek { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
-    input[type="range"].audio-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: #FECDD3; }
-    input[type="range"].audio-seek::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; width: 16px; height: 16px;
-      border-radius: 50%; background: #E11D48; margin-top: -5px; box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    /* Logo Transparan Tanpa Bingkai dengan Efek Glow/Shadow Menyatu Header */
+    .logo-transparent-blend {
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
     }
+    input, select, textarea {
+      max-width: 100%;
+      min-width: 0;
+    }
+    input[type="datetime-local"] {
+      display: block;
+      width: 100%;
+      min-height: 42px;
+    }
+    input[type="range"].audio-seek {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].audio-seek::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #FECDD3;
+    }
+    input[type="range"].audio-seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #E11D48;
+      margin-top: -5px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    /* Animasi Equalizer Kekinian saat Audio Diputar */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .eq-bar {
+      width: 3px;
+      background: #FBBF24;
+      border-radius: 999px;
+      animation: eqBar 0.8s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- ===================================================================== -->
+  <!-- KONFIGURASI URL GOOGLE APPS SCRIPT (/exec) & LOGO RESMI PORSENI       -->
+  <!-- ===================================================================== -->
   <script>
     // TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA (/exec) DI ANTARA TANDA KUTIP DI BAWAH INI:
-    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSgCWCGfRF671HlSiZCLjcxUCHAXVyDZqHgAqG8rwvZrghJZt0PS__sY8KFaXlRf4liQ/exec";
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVhJPh40yYNMdVxj-HRJA4P7u5UEYlhqUCmsJpwprLYU11qrXvrr5f29U8_LqINnqUBA/exec";
 
     // URL Logo Resmi PORSENI MI Kabupaten Tulungagung 2026
     const OFFICIAL_LOGO_PRIMARY = "https://lh3.googleusercontent.com/d/1iaPFxQM-3T5vFzTOXSdwnuHt-zs8Kxei";
     const OFFICIAL_LOGO_FALLBACK = "https://drive.google.com/thumbnail?id=1iaPFxQM-3T5vFzTOXSdwnuHt-zs8Kxei&sz=w1000";
   </script>
 
-  <!-- HEADER / HERO BANNER -->
+  <!-- HEADER / HERO BANNER MODERN -->
   <header class="coral-hero text-white relative overflow-hidden shadow-lg">
     <div class="islamic-pattern absolute inset-0 pointer-events-none"></div>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 relative z-10">
-      <div class="flex flex-col md:flex-row items-center gap-5 sm:gap-6 text-center md:text-left">
+    <!-- Ornamen Cahaya Modern -->
+    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-rose-950/30 blur-3xl pointer-events-none"></div>
 
-        <!-- Logo Resmi PORSENI MI Kabupaten Tulungagung 2026 (Diperbesar & Press Penuh dengan Bingkai) -->
-        <div id="secretLogoTrigger" title="PORSENI MI Kabupaten Tulungagung 2026" class="relative shrink-0 cursor-pointer select-none group">
-          <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-2xl bg-white p-0 shadow-2xl flex items-center justify-center ring-4 ring-white/35 transition-transform group-hover:scale-105 overflow-hidden">
-            <img id="officialLogoImg"
-              src="https://lh3.googleusercontent.com/d/1iaPFxQM-3T5vFzTOXSdwnuHt-zs8Kxei"
-              alt="Logo PORSENI MI Kabupaten Tulungagung 2026"
-              class="w-full h-full object-contain scale-[1.36]"
-              onerror="handleLogoError(this)" />
-            <svg id="fallbackLogoSvg" viewBox="0 0 120 120" class="hidden w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <rect width="120" height="120" fill="#059669"/>
-              <text x="60" y="56" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">PORSENI MI</text>
-              <text x="60" y="75" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="11" fill="#FDE047">TULUNGAGUNG</text>
-            </svg>
-          </div>
-          <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">
-            2026
-          </span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 relative z-10">
+      <div class="flex flex-col md:flex-row items-center gap-5 sm:gap-7 text-center md:text-left">
+
+        <!-- LOGO TRANSPARAN TANPA BINGKAI MENYATU DENGAN HEADER (Ketuk 3x untuk Akses Admin) -->
+        <div id="secretLogoTrigger" role="button" tabindex="0" aria-label="Logo PORSENI MI Kabupaten Tulungagung 2026"
+          class="relative shrink-0 cursor-pointer select-none group flex items-center justify-center">
+          <img id="officialLogoImg"
+            src="https://lh3.googleusercontent.com/d/1iaPFxQM-3T5vFzTOXSdwnuHt-zs8Kxei"
+            alt="Logo PORSENI MI Kabupaten Tulungagung 2026"
+            class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 object-contain bg-transparent logo-transparent-blend transition-transform duration-300 group-hover:scale-105"
+            onerror="handleLogoError(this)" />
+          <svg id="fallbackLogoSvg" viewBox="0 0 120 120" class="hidden w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 logo-transparent-blend" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="54" fill="#059669" stroke="#FBBF24" stroke-width="4"/>
+            <text x="60" y="56" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="14" fill="#FFFFFF">PORSENI MI</text>
+            <text x="60" y="75" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="10" fill="#FDE047">TULUNGAGUNG</text>
+          </svg>
         </div>
 
-        <!-- Judul Kegiatan -->
+        <!-- Judul Kegiatan & Info Pelaksanaan -->
         <div class="flex-1 min-w-0">
-          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide mb-2">
-            <i data-lucide="music" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide mb-2">
+            <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
             <span>CABANG LOMBA MENYANYI ISLAMI</span>
           </div>
-          <h1 id="headerEventTitle" class="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-snug break-words">
+          <h1 id="headerEventTitle" class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-snug break-words">
             PORSENI MI Kabupaten Tulungagung 2026
           </h1>
           <p id="headerEventSubtitle" class="text-rose-100 text-xs sm:text-sm md:text-base mt-1.5 max-w-2xl mx-auto md:mx-0">
             Portal Resmi Pengumpulan Berkas Lagu / Musik Iringan Peserta Tingkat Kabupaten Tulungagung
           </p>
+
+          <!-- Pill Info Pelaksanaan Kekinian (Selaras Referensi Web PORSENI) -->
+          <div class="mt-3.5 flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-medium text-white/95">
+            <span class="inline-flex items-center gap-1.5 bg-black/15 backdrop-blur-sm border border-white/15 px-3 py-1 rounded-full">
+              <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>15 – 16 Desember 2026</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-black/15 backdrop-blur-sm border border-white/15 px-3 py-1 rounded-full">
+              <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Wilayah KKMI 007 (Pakel, Bandung, Besuki)</span>
+            </span>
+          </div>
         </div>
 
         <!-- Status Portal & Countdown -->
-        <div class="w-full sm:w-auto shrink-0 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-4 py-3 text-center sm:min-w-[190px]">
+        <div class="w-full sm:w-auto shrink-0 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-4 py-3.5 text-center sm:min-w-[195px]">
           <div class="text-[11px] uppercase tracking-wider text-rose-100 font-semibold">Status Unggah</div>
-          <div id="portalStatusBadge" class="mt-1 inline-flex items-center gap-1.5 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+          <div id="portalStatusBadge" class="mt-1 inline-flex items-center gap-1.5 bg-emerald-500 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-sm">
             <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
             <span>DIBUKA</span>
           </div>
@@ -138,12 +205,36 @@
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-    <!-- VIEW 1: HALAMAN PESERTA -->
+    <!-- =================================================================== -->
+    <!-- VIEW 1: HALAMAN PESERTA (FORM UNGGAH + CEK STATUS SETORAN KKM)      -->
+    <!-- =================================================================== -->
     <section id="participantView" class="space-y-6">
 
+      <!-- Bilah Navigasi Fitur Kekinian (Tab Unggah Lagu vs Cek Status KKM) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white/85 backdrop-blur-md p-2 rounded-2xl border border-rose-100 shadow-sm">
+        <div class="grid grid-cols-2 sm:inline-flex gap-1.5 w-full sm:w-auto">
+          <button type="button" id="tabBtnUpload" onclick="switchParticipantTab('upload')"
+            class="coral-hero text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Unggah Berkas Lagu</span>
+          </button>
+          <button type="button" id="tabBtnRecap" onclick="switchParticipantTab('recap')"
+            class="bg-transparent hover:bg-rose-50 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4 text-coral-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Cek Status Setoran KKM</span>
+          </button>
+        </div>
+
+        <div class="hidden md:flex items-center gap-2 text-xs text-slate-500 pr-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Cabang Seni: <strong>Menyanyi Islami (PA &amp; PI)</strong></span>
+        </div>
+      </div>
+
+      <!-- Banner Informasi Koneksi -->
       <div id="demoModeBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-3">
         <div class="p-2 bg-amber-100 text-amber-700 rounded-xl shrink-0">
-          <i data-lucide="info" class="w-5 h-5"></i>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
         </div>
         <div class="text-xs sm:text-sm text-amber-900 min-w-0">
           <p class="font-bold">Database Google Spreadsheet Belum Dihubungkan</p>
@@ -151,242 +242,304 @@
         </div>
       </div>
 
-      <div id="portalClosedScreen" class="hidden bg-white rounded-3xl coral-card-shadow border border-rose-200 p-6 sm:p-12 text-center max-w-2xl mx-auto">
-        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-5">
-          <i data-lucide="lock" class="w-8 h-8 sm:w-10 sm:h-10"></i>
-        </div>
-        <h2 class="text-xl sm:text-3xl font-extrabold text-slate-800">Pengumpulan Berkas Ditutup</h2>
-        <p id="portalClosedMessage" class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-          Mohon maaf, batas waktu pengumpulan berkas lagu Menyanyi Islami PORSENI MI Kabupaten Tulungagung 2026 telah berakhir atau ditutup sementara oleh Panitia.
-        </p>
-        <div class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-rose-700 bg-rose-50 px-4 py-2.5 rounded-2xl border border-rose-200">
-          <i data-lucide="phone-call" class="w-4 h-4 shrink-0"></i>
-          <span>Silakan hubungi Panitia / Koordinator Cabang Seni PORSENI Kabupaten jika ada kendala mendesak.</span>
-        </div>
-      </div>
+      <!-- SUB-TAB A: FORMULIR UNGGAH LAGU -->
+      <div id="participantUploadSubView" class="space-y-6">
 
-      <div id="uploadFormContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- Kolom Kiri (8/12): Formulir Unggah -->
-        <div class="lg:col-span-8 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 overflow-hidden">
-          <div class="bg-gradient-to-r from-rose-50 to-orange-50 px-5 sm:px-6 py-4 border-b border-rose-100 flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-coral-600 text-white flex items-center justify-center shadow-sm shrink-0">
-              <i data-lucide="upload-cloud" class="w-5 h-5"></i>
-            </div>
-            <div class="min-w-0">
-              <h2 class="text-base sm:text-lg font-bold text-slate-800">Formulir Unggah Berkas Lagu</h2>
-              <p class="text-xs text-slate-500">Isi data peserta sesuai Surat Tugas Kontingen KKM</p>
-            </div>
+        <!-- Layar Saat Portal Ditutup oleh Admin -->
+        <div id="portalClosedScreen" class="hidden bg-white rounded-3xl coral-card-shadow border border-rose-200 p-6 sm:p-12 text-center max-w-2xl mx-auto">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-5">
+            <svg class="w-8 h-8 sm:w-10 sm:h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
+          <h2 class="text-xl sm:text-3xl font-extrabold text-slate-800">Pengumpulan Berkas Ditutup</h2>
+          <p id="portalClosedMessage" class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+            Mohon maaf, batas waktu pengumpulan berkas lagu Menyanyi Islami PORSENI MI Kabupaten Tulungagung 2026 telah berakhir atau ditutup sementara oleh Panitia.
+          </p>
+          <div class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-rose-700 bg-rose-50 px-4 py-2.5 rounded-2xl border border-rose-200">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Silakan hubungi Panitia / Koordinator Cabang Seni PORSENI Kabupaten jika ada kendala mendesak.</span>
+          </div>
+        </div>
 
-          <form id="songUploadForm" class="p-5 sm:p-6 space-y-5">
+        <!-- Form Utama Pengumpulan Lagu -->
+        <div id="uploadFormContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <div class="min-w-0">
-              <label for="namaPeserta" class="block text-sm font-bold text-slate-700 mb-1.5">
-                1. Nama Lengkap Peserta (HURUF KAPITAL) <span class="text-rose-600">*</span>
-              </label>
-              <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
-                  <i data-lucide="user" class="w-4 h-4"></i>
-                </span>
-                <input type="text" id="namaPeserta" required placeholder="KETIK NAMA LENGKAP DENGAN HURUF KAPITAL..."
-                  class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition text-sm font-semibold uppercase" />
+          <!-- Kolom Kiri (8/12): Formulir Unggah -->
+          <div class="lg:col-span-8 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-rose-50 to-orange-50 px-5 sm:px-6 py-4 border-b border-rose-100 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-coral-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               </div>
-            </div>
-
-            <div class="min-w-0">
-              <label class="block text-sm font-bold text-slate-700 mb-1.5">
-                2. Kategori Lomba (Putra / Putri) <span class="text-rose-600">*</span>
-              </label>
-              <div class="grid grid-cols-2 gap-3">
-                <label class="cursor-pointer min-w-0">
-                  <input type="radio" name="kategori" value="Putra" required class="peer sr-only" />
-                  <div class="p-3 sm:p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center justify-center gap-2 font-bold text-xs sm:text-sm text-slate-700 peer-checked:text-coral-700">
-                    <i data-lucide="user-check" class="w-4 h-4 shrink-0"></i>
-                    <span>PUTRA (PA)</span>
-                  </div>
-                </label>
-                <label class="cursor-pointer min-w-0">
-                  <input type="radio" name="kategori" value="Putri" required class="peer sr-only" />
-                  <div class="p-3 sm:p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center justify-center gap-2 font-bold text-xs sm:text-sm text-slate-700 peer-checked:text-coral-700">
-                    <i data-lucide="user-check" class="w-4 h-4 shrink-0"></i>
-                    <span>PUTRI (PI)</span>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="min-w-0">
-                <label for="kkmAsal" class="block text-sm font-bold text-slate-700 mb-1.5">
-                  3. KKM Asal <span class="text-rose-600">*</span>
-                </label>
-                <select id="kkmAsal" required
-                  class="w-full px-3.5 py-3 rounded-xl border border-slate-200 focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition text-sm font-medium bg-white truncate">
-                  <option value="">-- Pilih KKM Asal --</option>
-                </select>
+                <h2 class="text-base sm:text-lg font-bold text-slate-800">Formulir Unggah Berkas Lagu</h2>
+                <p class="text-xs text-slate-500">Isi data peserta sesuai Surat Tugas Kontingen KKM</p>
               </div>
+            </div>
 
+            <form id="songUploadForm" class="p-5 sm:p-6 space-y-5">
+
+              <!-- 1. Nama Peserta (Otomatis Huruf Kapital) -->
               <div class="min-w-0">
-                <label for="lembagaAsal" class="block text-sm font-bold text-slate-700 mb-1.5">
-                  4. Nama Lembaga Asal <span class="text-rose-600">*</span>
+                <label for="namaPeserta" class="block text-sm font-bold text-slate-700 mb-1.5">
+                  1. Nama Lengkap Peserta (HURUF KAPITAL) <span class="text-rose-600">*</span>
                 </label>
-                <select id="lembagaAsal" required disabled
-                  class="w-full px-3.5 py-3 rounded-xl border border-slate-200 focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition text-sm font-medium bg-white disabled:bg-slate-100 disabled:text-slate-400 truncate">
-                  <option value="">-- Pilih KKM Terlebih Dahulu --</option>
-                </select>
-              </div>
-            </div>
-
-            <div id="manualLembagaWrap" class="hidden min-w-0">
-              <label for="lembagaManual" class="block text-xs font-bold text-coral-700 mb-1">
-                Ketik Nama Madrasah / Lembaga Asal (HURUF KAPITAL) <span class="text-rose-600">*</span>
-              </label>
-              <input type="text" id="lembagaManual" placeholder="CONTOH: MIS AL-HIKMAH TULUNGAGUNG"
-                class="w-full px-4 py-2.5 rounded-xl border border-coral-300 focus:border-coral-600 focus:ring-4 focus:ring-coral-500/10 outline-none text-sm uppercase" />
-            </div>
-
-            <div class="min-w-0">
-              <label class="block text-sm font-bold text-slate-700 mb-1.5">
-                5. Judul Lagu Pilihan <span class="text-rose-600">*</span>
-              </label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <label class="cursor-pointer min-w-0">
-                  <input type="radio" name="judulLagu" value="Ibu (New Sakha)" required class="peer sr-only" />
-                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-                    <span class="text-sm font-bold text-slate-800 truncate">Ibu (New Sakha)</span>
-                  </div>
-                </label>
-                <label class="cursor-pointer min-w-0">
-                  <input type="radio" name="judulLagu" value="Ya Rasulullah" required class="peer sr-only" />
-                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-                    <span class="text-sm font-bold text-slate-800 truncate">Ya Rasulullah</span>
-                  </div>
-                </label>
-                <label class="cursor-pointer min-w-0">
-                  <input type="radio" name="judulLagu" value="Ya Saidi" required class="peer sr-only" />
-                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
-                    <span class="text-sm font-bold text-slate-800 truncate">Ya Saidi</span>
-                  </div>
-                </label>
-                <label class="cursor-pointer min-w-0">
-                  <input type="radio" name="judulLagu" value="Atfaitha" required class="peer sr-only" />
-                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
-                    <span class="text-sm font-bold text-slate-800 truncate">Atfaitha</span>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <div class="min-w-0">
-              <label class="block text-sm font-bold text-slate-700 mb-1.5">
-                6. Unggah Berkas Lagu / Musik Iringan <span class="text-rose-600">*</span>
-              </label>
-              <div id="dropZone" class="border-2 border-dashed border-rose-300 hover:border-coral-600 bg-rose-50/40 rounded-2xl p-5 text-center transition cursor-pointer">
-                <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" required class="hidden" />
-                <div class="w-12 h-12 rounded-2xl bg-white text-coral-600 shadow-sm flex items-center justify-center mx-auto mb-2.5">
-                  <i data-lucide="file-audio" class="w-6 h-6"></i>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <input type="text" id="namaPeserta" required placeholder="KETIK NAMA LENGKAP DENGAN HURUF KAPITAL..."
+                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition text-sm font-semibold uppercase" />
                 </div>
-                <p class="text-sm font-bold text-slate-800">Klik untuk memilih berkas lagu atau seret ke sini</p>
-                <p class="text-xs text-slate-500 mt-1">Format didukung: MP3, WAV, M4A, OGG, AAC (Maksimal 25 MB)</p>
               </div>
 
-              <div id="localPreviewBox" class="hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <i data-lucide="disc" class="w-5 h-5 text-coral-600 shrink-0 animate-spin" style="animation-duration: 6s;"></i>
-                    <div class="min-w-0">
-                      <p id="selectedFileName" class="text-xs font-bold text-slate-800 truncate">file.mp3</p>
-                      <p id="selectedFileSize" class="text-[11px] text-slate-500">0 MB</p>
+              <!-- 2. Kategori Putra / Putri -->
+              <div class="min-w-0">
+                <label class="block text-sm font-bold text-slate-700 mb-1.5">
+                  2. Kategori Lomba (Putra / Putri) <span class="text-rose-600">*</span>
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer min-w-0">
+                    <input type="radio" name="kategori" value="Putra" required class="peer sr-only" />
+                    <div class="p-3 sm:p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center justify-center gap-2 font-bold text-xs sm:text-sm text-slate-700 peer-checked:text-coral-700">
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+                      <span>PUTRA (PA)</span>
                     </div>
-                  </div>
-                  <button type="button" id="removeSelectedFileBtn" class="shrink-0 text-xs font-semibold text-rose-600 hover:text-rose-800 px-2.5 py-1 rounded-lg hover:bg-rose-100 transition">
-                    Ganti File
-                  </button>
+                  </label>
+                  <label class="cursor-pointer min-w-0">
+                    <input type="radio" name="kategori" value="Putri" required class="peer sr-only" />
+                    <div class="p-3 sm:p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center justify-center gap-2 font-bold text-xs sm:text-sm text-slate-700 peer-checked:text-coral-700">
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+                      <span>PUTRI (PI)</span>
+                    </div>
+                  </label>
                 </div>
-                <audio id="localAudioPreview" controls class="w-full h-10"></audio>
               </div>
-            </div>
 
-            <div id="uploadProgressWrap" class="hidden space-y-1.5">
-              <div class="flex justify-between text-xs font-bold text-coral-700 gap-2">
-                <span id="uploadProgressLabel" class="truncate">Mengunggah berkas ke server...</span>
-                <span id="uploadProgressPercent" class="shrink-0">0%</span>
-              </div>
-              <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden">
-                <div id="uploadProgressBar" class="h-full coral-hero transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
+              <!-- 3 & 4. KKM Asal & Nama Lembaga Asal -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="min-w-0">
+                  <label for="kkmAsal" class="block text-sm font-bold text-slate-700 mb-1.5">
+                    3. KKM Asal <span class="text-rose-600">*</span>
+                  </label>
+                  <select id="kkmAsal" required
+                    class="w-full px-3.5 py-3 rounded-xl border border-slate-200 focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition text-sm font-medium bg-white truncate">
+                    <option value="">-- Pilih KKM Asal --</option>
+                  </select>
+                </div>
 
-            <button type="submit" id="submitUploadBtn"
-              class="w-full coral-hero hover:opacity-95 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-rose-500/25 flex items-center justify-center gap-2.5 transition transform active:scale-[0.99]">
-              <i data-lucide="send" class="w-5 h-5 shrink-0"></i>
-              <span>Kirim &amp; Simpan Berkas Lagu</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Kolom Kanan (4/12): Petunjuk Pengumpulan & Tanda Bukti Unggah -->
-        <div class="lg:col-span-4 min-w-0 space-y-6">
-          <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 sm:p-6 space-y-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                <div class="min-w-0">
+                  <label for="lembagaAsal" class="block text-sm font-bold text-slate-700 mb-1.5">
+                    4. Nama Lembaga Asal <span class="text-rose-600">*</span>
+                  </label>
+                  <select id="lembagaAsal" required disabled
+                    class="w-full px-3.5 py-3 rounded-xl border border-slate-200 focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition text-sm font-medium bg-white disabled:bg-slate-100 disabled:text-slate-400 truncate">
+                    <option value="">-- Pilih KKM Terlebih Dahulu --</option>
+                  </select>
+                </div>
               </div>
-              <h3 class="font-bold text-slate-800">Petunjuk Pengumpulan</h3>
-            </div>
-            <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
-              <li class="flex items-start gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                <span>Pastikan berkas audio iringan (Minus One) telah diuji coba dan jernih sebelum dikirim.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                <span>Penulisan nama peserta wajib menggunakan <strong>HURUF KAPITAL</strong> sesuai identitas resmi.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                <span>Pilih <strong>KKM Asal</strong> (KKMI 1 s.d. KKMI 7) lalu pilih <strong>Nama Lembaga Asal</strong> sesuai daftar resmi Kabupaten Tulungagung.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
-                <span>Simpan tanda bukti unggah setelah berkas terkirim.</span>
-              </li>
-            </ul>
+
+              <!-- Input Manual Lembaga -->
+              <div id="manualLembagaWrap" class="hidden min-w-0">
+                <label for="lembagaManual" class="block text-xs font-bold text-coral-700 mb-1">
+                  Ketik Nama Madrasah / Lembaga Asal (HURUF KAPITAL) <span class="text-rose-600">*</span>
+                </label>
+                <input type="text" id="lembagaManual" placeholder="CONTOH: MIS AL-HIKMAH TULUNGAGUNG"
+                  class="w-full px-4 py-2.5 rounded-xl border border-coral-300 focus:border-coral-600 focus:ring-4 focus:ring-coral-500/10 outline-none text-sm uppercase" />
+              </div>
+
+              <!-- 5. Pilihan Judul Lagu -->
+              <div class="min-w-0">
+                <label class="block text-sm font-bold text-slate-700 mb-1.5">
+                  5. Judul Lagu Pilihan <span class="text-rose-600">*</span>
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer min-w-0">
+                    <input type="radio" name="judulLagu" value="Ibu (New Sakha)" required class="peer sr-only" />
+                    <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+                      <span class="text-sm font-bold text-slate-800 truncate">Ibu (New Sakha)</span>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer min-w-0">
+                    <input type="radio" name="judulLagu" value="Ya Rasulullah" required class="peer sr-only" />
+                    <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+                      <span class="text-sm font-bold text-slate-800 truncate">Ya Rasulullah</span>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer min-w-0">
+                    <input type="radio" name="judulLagu" value="Ya Saidi" required class="peer sr-only" />
+                    <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+                      <span class="text-sm font-bold text-slate-800 truncate">Ya Saidi</span>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer min-w-0">
+                    <input type="radio" name="judulLagu" value="Atfaitha" required class="peer sr-only" />
+                    <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-coral-600 peer-checked:bg-rose-50/70 transition flex items-center gap-3">
+                      <span class="w-7 h-7 rounded-lg bg-rose-100 text-coral-700 font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
+                      <span class="text-sm font-bold text-slate-800 truncate">Atfaitha</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 6. Upload Berkas Lagu -->
+              <div class="min-w-0">
+                <label class="block text-sm font-bold text-slate-700 mb-1.5">
+                  6. Unggah Berkas Lagu / Musik Iringan <span class="text-rose-600">*</span>
+                </label>
+                <div id="dropZone" class="border-2 border-dashed border-rose-300 hover:border-coral-600 bg-rose-50/40 rounded-2xl p-5 text-center transition cursor-pointer">
+                  <input type="file" id="audioFileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" required class="hidden" />
+                  <div class="w-12 h-12 rounded-2xl bg-white text-coral-600 shadow-sm flex items-center justify-center mx-auto mb-2.5">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  </div>
+                  <p class="text-sm font-bold text-slate-800">Klik untuk memilih berkas lagu atau seret ke sini</p>
+                  <p class="text-xs text-slate-500 mt-1">Format didukung: MP3, WAV, M4A, OGG, AAC (Maksimal 25 MB)</p>
+                </div>
+
+                <!-- Preview Audio Sebelum Kirim + Deteksi Durasi Otomatis -->
+                <div id="localPreviewBox" class="hidden mt-3 bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-9 h-9 rounded-xl bg-rose-100 text-coral-600 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                      </div>
+                      <div class="min-w-0">
+                        <p id="selectedFileName" class="text-xs font-bold text-slate-800 truncate">file.mp3</p>
+                        <p id="selectedFileSize" class="text-[11px] text-slate-500">0 MB</p>
+                      </div>
+                    </div>
+                    <button type="button" id="removeSelectedFileBtn" class="shrink-0 text-xs font-semibold text-rose-600 hover:text-rose-800 px-2.5 py-1 rounded-lg hover:bg-rose-100 transition">
+                      Ganti File
+                    </button>
+                  </div>
+                  <audio id="localAudioPreview" controls class="w-full h-10"></audio>
+                </div>
+              </div>
+
+              <!-- Progress Bar Upload -->
+              <div id="uploadProgressWrap" class="hidden space-y-1.5">
+                <div class="flex justify-between text-xs font-bold text-coral-700 gap-2">
+                  <span id="uploadProgressLabel" class="truncate">Mengunggah berkas ke server...</span>
+                  <span id="uploadProgressPercent" class="shrink-0">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden">
+                  <div id="uploadProgressBar" class="h-full coral-hero transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Tombol Submit -->
+              <button type="submit" id="submitUploadBtn"
+                class="w-full coral-hero hover:opacity-95 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-rose-500/25 flex items-center justify-center gap-2.5 transition transform active:scale-[0.99]">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span>Kirim &amp; Simpan Berkas Lagu</span>
+              </button>
+            </form>
           </div>
 
-          <div id="receiptCard" class="hidden bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl shadow-xl p-5 sm:p-6 space-y-3">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-300"></i>
+          <!-- Kolom Kanan (4/12): Petunjuk Pengumpulan & E-Receipt Bukti Unggah -->
+          <div class="lg:col-span-4 min-w-0 space-y-6">
+            <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 sm:p-6 space-y-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                </div>
+                <h3 class="font-bold text-slate-800">Petunjuk Pengumpulan</h3>
               </div>
-              <div class="min-w-0">
-                <h3 class="font-bold text-base">Berkas Berhasil Diterima!</h3>
-                <p class="text-[11px] text-emerald-100" id="receiptTime">-</p>
-              </div>
+              <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span>Pastikan berkas audio iringan (Minus One) telah diuji coba dan jernih sebelum dikirim.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span>Penulisan nama peserta wajib menggunakan <strong>HURUF KAPITAL</strong> sesuai identitas resmi.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span>Pilih <strong>KKM Asal</strong> (KKMI 1 s.d. KKMI 7) lalu pilih <strong>Nama Lembaga Asal</strong> sesuai daftar resmi Kabupaten Tulungagung.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-rose-100 text-coral-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                  <span>Simpan tanda bukti unggah setelah berkas terkirim.</span>
+                </li>
+              </ul>
             </div>
-            <div class="bg-white/10 rounded-2xl p-3.5 text-xs space-y-1.5 border border-white/15">
-              <p><span class="text-emerald-200">Peserta:</span> <strong id="receiptName">-</strong> (<span id="receiptCat">-</span>)</p>
-              <p><span class="text-emerald-200">Lembaga:</span> <strong id="receiptSchool">-</strong></p>
-              <p><span class="text-emerald-200">KKM:</span> <strong id="receiptKKM">-</strong></p>
-              <p><span class="text-emerald-200">Judul Lagu:</span> <strong id="receiptSong">-</strong></p>
+
+            <!-- Kartu E-Receipt Tanda Bukti Unggah Berhasil -->
+            <div id="receiptCard" class="hidden bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl shadow-xl p-5 sm:p-6 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-base">Berkas Berhasil Diterima!</h3>
+                  <p class="text-[11px] text-emerald-100" id="receiptTime">-</p>
+                </div>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-3.5 text-xs space-y-1.5 border border-white/15">
+                <p><span class="text-emerald-200">ID Bukti:</span> <strong id="receiptId" class="font-mono text-amber-200">-</strong></p>
+                <p><span class="text-emerald-200">Peserta:</span> <strong id="receiptName">-</strong> (<span id="receiptCat">-</span>)</p>
+                <p><span class="text-emerald-200">Lembaga:</span> <strong id="receiptSchool">-</strong></p>
+                <p><span class="text-emerald-200">KKM:</span> <strong id="receiptKKM">-</strong></p>
+                <p><span class="text-emerald-200">Judul Lagu:</span> <strong id="receiptSong">-</strong></p>
+              </div>
+              <button type="button" id="copyReceiptBtn"
+                class="w-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Salin Tanda Bukti Unggah</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- SUB-TAB B: CEK STATUS SETORAN KKM (FITUR KEKINIAN REAL-TIME UNTUK PESERTA/KKM) -->
+      <div id="participantRecapSubView" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-800">Status Setoran Lagu per KKM</h2>
+              <p class="text-xs text-slate-500">Pantau kelengkapan berkas lagu Putra &amp; Putri yang sudah masuk ke database panitia.</p>
+            </div>
+            <button type="button" id="refreshPublicRecapBtn"
+              class="bg-rose-50 hover:bg-rose-100 text-coral-700 text-xs font-bold px-3.5 py-2 rounded-xl border border-rose-200 flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>Perbarui Data</span>
+            </button>
+          </div>
+
+          <!-- Matriks KKM Publik -->
+          <div id="publicKkmMatrixGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+
+          <!-- Filter Pencarian Publik -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+            <input type="text" id="publicSearchInput" placeholder="Cari nama peserta atau madrasah..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:border-coral-500 outline-none" />
+            <select id="publicFilterKKM" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs bg-white outline-none truncate">
+              <option value="">Semua KKM Kabupaten Tulungagung</option>
+            </select>
+          </div>
+
+          <!-- Daftar Peserta Terverifikasi (Read-Only) -->
+          <div id="publicRecapList" class="divide-y divide-slate-100 border border-slate-100 rounded-2xl overflow-hidden">
+            <p class="py-8 text-center text-xs text-slate-400">Memuat data setoran...</p>
+          </div>
+        </div>
+      </div>
+
     </section>
 
-    <!-- VIEW 2: DASHBOARD ADMIN -->
+    <!-- =================================================================== -->
+    <!-- VIEW 2: DASHBOARD ADMIN (TERSEMBUNYI, AKSES KHUSUS PIN)             -->
+    <!-- =================================================================== -->
     <section id="adminDashboardView" class="hidden space-y-6">
 
+      <!-- Top Bar Admin -->
       <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-12 h-12 rounded-2xl coral-hero flex items-center justify-center shadow-lg shrink-0">
-            <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
           </div>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
@@ -399,20 +552,21 @@
 
         <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
           <button type="button" id="refreshAdminBtn" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 shrink-0"></i>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
             <span>Segarkan</span>
           </button>
           <button type="button" id="openApiConfigModalBtn" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold px-3 py-2.5 rounded-xl border border-slate-700 flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="database" class="w-3.5 h-3.5 shrink-0"></i>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             <span>Database</span>
           </button>
           <button type="button" id="exitAdminBtn" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="log-out" class="w-3.5 h-3.5 shrink-0"></i>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             <span>Keluar</span>
           </button>
         </div>
       </div>
 
+      <!-- Notifikasi Siapa Saja yang Sudah / Barusan Upload -->
       <div class="bg-white rounded-3xl coral-card-shadow border border-rose-200 overflow-hidden">
         <div class="bg-gradient-to-r from-amber-50 via-rose-50 to-orange-50 px-5 sm:px-6 py-3.5 border-b border-rose-100 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
@@ -431,12 +585,13 @@
         </div>
       </div>
 
+      <!-- Statistik & Kontrol Batas Waktu Upload -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
         <div class="lg:col-span-4 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 flex flex-col justify-between gap-4">
           <div class="space-y-4">
             <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
-              <i data-lucide="bar-chart-3" class="w-4 h-4 text-coral-600 shrink-0"></i>
+              <svg class="w-4 h-4 text-coral-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
               <span>Rekapitulasi Berkas Masuk</span>
             </h3>
             <div class="grid grid-cols-3 gap-2.5 text-center">
@@ -458,12 +613,12 @@
           <div class="space-y-2 pt-1">
             <button type="button" id="downloadAllZipBtn"
               class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
-              <i data-lucide="folder-archive" class="w-4 h-4 shrink-0"></i>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 17 15 14"/></svg>
               <span>Download Semua (1 Folder ZIP)</span>
             </button>
             <button type="button" id="exportCsvBtn"
               class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+              <svg class="w-4 h-4 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               <span>Export Rekap Excel (CSV)</span>
             </button>
           </div>
@@ -472,7 +627,7 @@
         <div class="lg:col-span-8 min-w-0 bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 flex flex-col justify-between gap-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2 min-w-0">
-              <i data-lucide="clock" class="w-4 h-4 text-coral-600 shrink-0"></i>
+              <svg class="w-4 h-4 text-coral-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span>Kontrol Buka / Tutup Portal &amp; Batas Waktu Upload</span>
             </h3>
 
@@ -502,22 +657,23 @@
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
             <a id="openDriveFolderLink" href="#" target="_blank" class="hidden text-xs font-bold text-coral-700 hover:underline inline-flex items-center justify-center sm:justify-start gap-1.5 py-1">
-              <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               <span>Buka Folder Google Drive Panitia</span>
             </a>
             <button type="button" id="saveAdminSettingsBtn"
               class="sm:ml-auto coral-hero hover:opacity-95 text-white text-xs font-bold px-5 py-3 rounded-xl shadow flex items-center justify-center gap-2 transition">
-              <i data-lucide="save" class="w-4 h-4 shrink-0"></i>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
               <span>Simpan Pengaturan Waktu</span>
             </button>
           </div>
         </div>
       </div>
 
+      <!-- Matriks Kelengkapan per KKM (KKMI 1 s.d. KKMI 7 Kabupaten Tulungagung) -->
       <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
-            <i data-lucide="grid" class="w-4 h-4 text-coral-600 shrink-0"></i>
+            <svg class="w-4 h-4 text-coral-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             <span>Monitoring Kelengkapan Setoran per KKM (KKMI 1 s.d. KKMI 7)</span>
           </h3>
           <span class="text-[11px] text-slate-500">Status Putra (PA) &amp; Putri (PI)</span>
@@ -525,17 +681,21 @@
         <div id="kkmMatrixGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
       </div>
 
+      <!-- Pemutar Audio Web Terintegrasi (Test / Play Lagu Tanpa Kendala) -->
       <div class="bg-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-xl border border-slate-800 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <button type="button" id="playerPlayPauseBtn" disabled
               class="w-12 h-12 rounded-2xl coral-hero disabled:opacity-40 text-white flex items-center justify-center shrink-0 shadow-lg transition">
-              <i data-lucide="play" class="w-5 h-5"></i>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             </button>
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-[10px] uppercase tracking-wider font-bold text-amber-400">Uji Coba Pemutar Audio Web</span>
                 <span id="playerStatusPill" class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">Siap</span>
+                <div id="playerEqualizer" class="hidden items-end gap-0.5 h-4 ml-1">
+                  <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                </div>
               </div>
               <h4 id="playerTrackTitle" class="font-bold text-sm sm:text-base truncate mt-0.5">Klik tombol "Putar" pada daftar lagu di bawah</h4>
               <p id="playerTrackMeta" class="text-xs text-slate-400 truncate">Mendukung pemutaran langsung di browser tanpa kendala</p>
@@ -544,10 +704,10 @@
 
           <div class="flex items-center justify-end gap-2 shrink-0">
             <button type="button" id="playerPrevBtn" disabled class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white transition" title="Lagu Sebelumnya">
-              <i data-lucide="skip-back" class="w-4 h-4"></i>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
             </button>
             <button type="button" id="playerNextBtn" disabled class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white transition" title="Lagu Berikutnya">
-              <i data-lucide="skip-forward" class="w-4 h-4"></i>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
             </button>
           </div>
         </div>
@@ -560,6 +720,7 @@
         <audio id="masterAdminAudio" class="hidden"></audio>
       </div>
 
+      <!-- Daftar Berkas Lagu Peserta (Dengan Kolom Nomor Urut Khusus Admin) -->
       <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 overflow-hidden">
         <div class="p-5 border-b border-slate-100 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -623,13 +784,14 @@
 
   </main>
 
+  <!-- FOOTER DENGAN TANDA KHUSUS AKSES ADMIN (MUDAH DIKETUK DI IPAD, HP & DESKTOP) -->
   <footer class="bg-white border-t border-rose-100 py-5 px-4 mt-10">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
       <p>&copy; 2026 Panitia PORSENI MI Kabupaten Tulungagung — Cabang Menyanyi Islami.</p>
       <div class="flex items-center justify-center gap-2">
         <span>Panitia Kabupaten Tulungagung</span>
-        <button type="button" id="secretAdminFooterBtn" aria-label="Akses Khusus" title="♪"
-          class="ml-1 w-7 h-7 rounded-full text-slate-300 hover:text-coral-600 hover:bg-rose-50 flex items-center justify-center transition cursor-pointer select-none shrink-0">
+        <button type="button" id="secretAdminFooterBtn" aria-label="Akses Khusus Admin" title="♪"
+          class="w-9 h-9 rounded-full border border-rose-100 bg-rose-50/50 text-rose-400 hover:text-coral-600 hover:bg-rose-100 active:scale-95 flex items-center justify-center transition cursor-pointer select-none shrink-0 font-bold text-sm">
           ♪
         </button>
       </div>
@@ -637,20 +799,20 @@
   </footer>
 
   <!-- MODAL 1: INPUT PIN ADMIN ("menyanyi porseni") -->
-  <div id="adminPinModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="adminPinModal" class="fixed inset-0 z-[9999] hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-rose-100 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 rounded-2xl coral-hero text-white flex items-center justify-center shrink-0">
-            <i data-lucide="key-round" class="w-5 h-5"></i>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
           </div>
           <div class="min-w-0">
             <h3 class="font-bold text-base text-slate-800 truncate">Akses Khusus Admin</h3>
             <p class="text-[11px] text-slate-500">Masukkan PIN Panitia untuk mengelola berkas</p>
           </div>
         </div>
-        <button type="button" id="closePinModalBtn" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 shrink-0">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button type="button" id="closePinModalBtn" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
@@ -658,10 +820,10 @@
         <div>
           <label for="adminPinInput" class="block text-xs font-bold text-slate-700 mb-1">PIN Keamanan</label>
           <div class="relative">
-            <input type="password" id="adminPinInput" required placeholder="Masukkan PIN..."
-              class="w-full px-4 py-3 pr-10 rounded-xl border border-slate-200 focus:border-coral-600 focus:ring-4 focus:ring-coral-500/10 outline-none text-sm font-semibold" />
+            <input type="password" id="adminPinInput" required autocomplete="off" autocapitalize="none" placeholder="Masukkan PIN..."
+              class="w-full px-4 py-3 pr-11 rounded-xl border border-slate-200 focus:border-coral-600 focus:ring-4 focus:ring-coral-500/10 outline-none text-sm font-semibold" />
             <button type="button" id="togglePinVisibilityBtn" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
-              <i data-lucide="eye" class="w-4 h-4"></i>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
           </div>
           <p id="pinErrorText" class="hidden text-xs font-semibold text-rose-600 mt-1.5">PIN salah! Silakan periksa kembali.</p>
@@ -675,15 +837,15 @@
   </div>
 
   <!-- MODAL 2: KONFIGURASI URL GOOGLE APPS SCRIPT / SPREADSHEET -->
-  <div id="apiConfigModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="apiConfigModal" class="fixed inset-0 z-[9999] hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <h3 class="font-bold text-base text-slate-800 flex items-center gap-2 min-w-0">
-          <i data-lucide="database" class="w-5 h-5 text-coral-600 shrink-0"></i>
+          <svg class="w-5 h-5 text-coral-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
           <span class="truncate">Koneksi Database Google Spreadsheet</span>
         </h3>
-        <button type="button" id="closeApiConfigBtn" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 shrink-0">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button type="button" id="closeApiConfigBtn" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
@@ -703,10 +865,10 @@
   </div>
 
   <!-- MODAL 3: PROGRESS DOWNLOAD ZIP SELURUH FOLDER -->
-  <div id="zipProgressModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="zipProgressModal" class="fixed inset-0 z-[9999] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center space-y-4">
       <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto animate-bounce">
-        <i data-lucide="folder-archive" class="w-7 h-7"></i>
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
       </div>
       <h3 class="font-bold text-lg text-slate-800">Mengemas Folder Lagu (ZIP)</h3>
       <p id="zipStatusText" class="text-xs text-slate-600 break-words">Menyiapkan berkas dari server...</p>
@@ -717,8 +879,11 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-[9999] flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
 
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
   <script>
     function handleLogoError(imgEl) {
       if (!imgEl.dataset.triedFallback) {
@@ -887,12 +1052,13 @@
         logo_url: ""
       },
       submissions: [],
+      publicRecapItems: [],
       filteredSubmissions: [],
       audioCache: {},
       currentTrackIndex: -1,
       selectedAudioFile: null,
       selectedAudioObjectUrl: null,
-      logoClickCount: 0
+      lastReceiptText: ""
     };
 
     function buildStandardFileName(nomorUrut, kategori, judulLagu, kkmAsal, lembagaAsal, namaPeserta, ext = "mp3") {
@@ -940,29 +1106,140 @@
       }) + " WIB";
     }
 
+    function formatSeconds(sec) {
+      if (!isFinite(sec)) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
     function isRecentlyUploaded(isoString) {
       const d = new Date(isoString);
       if (isNaN(d.getTime())) return false;
       return (Date.now() - d.getTime()) / 60000 <= 120;
     }
 
+    // SWITCH TAB HALAMAN PESERTA (UNGGAH LAGU vs CEK STATUS SETORAN KKM)
+    window.switchParticipantTab = async function(tab) {
+      const btnUp = document.getElementById("tabBtnUpload");
+      const btnRec = document.getElementById("tabBtnRecap");
+      const viewUp = document.getElementById("participantUploadSubView");
+      const viewRec = document.getElementById("participantRecapSubView");
+
+      if (tab === "upload") {
+        btnUp.className = "coral-hero text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-2 transition";
+        btnRec.className = "bg-transparent hover:bg-rose-50 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition";
+        viewUp.classList.remove("hidden");
+        viewRec.classList.add("hidden");
+      } else {
+        btnRec.className = "coral-hero text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-2 transition";
+        btnUp.className = "bg-transparent hover:bg-rose-50 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition";
+        viewUp.classList.add("hidden");
+        viewRec.classList.remove("hidden");
+        await loadPublicRecap();
+      }
+    };
+
+    async function loadPublicRecap() {
+      if (!appState.gasUrl) {
+        appState.publicRecapItems = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_DB) || "[]");
+        renderPublicRecap();
+        return;
+      }
+      try {
+        const res = await fetch(`${appState.gasUrl}?action=getPublicRecap`);
+        const json = await res.json();
+        if (json.status === "success") {
+          appState.publicRecapItems = json.items || [];
+          renderPublicRecap();
+        }
+      } catch (err) {
+        renderPublicRecap();
+      }
+    }
+
+    function renderPublicRecap() {
+      const items = appState.publicRecapItems;
+      const matrix = document.getElementById("publicKkmMatrixGrid");
+      matrix.innerHTML = Object.keys(MASTER_KKM_TULUNGAGUNG).map(kkmFull => {
+        const shortName = kkmFull.split("(")[0].trim();
+        const kkmItems = items.filter(x => String(x.kkmAsal).startsWith(shortName));
+        const hasPA = kkmItems.some(x => x.kategori === "Putra");
+        const hasPI = kkmItems.some(x => x.kategori === "Putri");
+        const cardStyle = (hasPA && hasPI)
+          ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+          : (hasPA || hasPI)
+            ? "bg-amber-50 border-amber-300 text-amber-900"
+            : "bg-slate-50 border-slate-200 text-slate-500";
+
+        return `
+          <div class="min-w-0 rounded-2xl border p-2.5 text-center ${cardStyle}">
+            <div class="font-extrabold text-xs truncate">${shortName}</div>
+            <div class="flex justify-center gap-1.5 mt-1.5 text-[10px] font-bold">
+              <span class="px-1.5 py-0.5 rounded shrink-0 ${hasPA ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500'}">PA ${hasPA ? '✓' : '×'}</span>
+              <span class="px-1.5 py-0.5 rounded shrink-0 ${hasPI ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500'}">PI ${hasPI ? '✓' : '×'}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const q = document.getElementById("publicSearchInput").value.toLowerCase().trim();
+      const fKKM = document.getElementById("publicFilterKKM").value;
+      const filtered = items.filter(item => {
+        if (fKKM && item.kkmAsal !== fKKM) return false;
+        if (q) {
+          const hay = `${item.namaPeserta} ${item.lembagaAsal} ${item.kkmAsal} ${item.judulLagu}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("publicRecapList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="py-8 text-center text-xs text-slate-400">Belum ada data setoran lagu yang sesuai.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item, idx) => {
+        const kkmShort = String(item.kkmAsal || "").split("(")[0].trim();
+        return `
+          <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-rose-50/40 transition">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-extrabold text-slate-400">${idx + 1}.</span>
+                <span class="font-bold text-xs sm:text-sm text-slate-800 uppercase">${item.namaPeserta}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.kategori === 'Putra' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700'}">${item.kategori}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${kkmShort}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">${item.lembagaAsal} &bull; <span class="text-coral-700 font-semibold">♪ ${item.judulLagu}</span></p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <span class="text-[11px] text-slate-400">${formatWaktuID(item.timestamp)}</span>
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                ✓ Diterima
+              </span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function initKKMAndLembagaSelectors() {
       const kkmSelect = document.getElementById("kkmAsal");
       const adminFilterKKM = document.getElementById("adminFilterKKM");
+      const publicFilterKKM = document.getElementById("publicFilterKKM");
       const lembagaSelect = document.getElementById("lembagaAsal");
       const manualWrap = document.getElementById("manualLembagaWrap");
       const manualInput = document.getElementById("lembagaManual");
 
       Object.keys(MASTER_KKM_TULUNGAGUNG).forEach(kkm => {
-        const opt1 = document.createElement("option");
-        opt1.value = kkm;
-        opt1.textContent = kkm;
-        kkmSelect.appendChild(opt1);
-
-        const opt2 = document.createElement("option");
-        opt2.value = kkm;
-        opt2.textContent = kkm;
-        adminFilterKKM.appendChild(opt2);
+        [kkmSelect, adminFilterKKM, publicFilterKKM].forEach(sel => {
+          if (!sel) return;
+          const opt = document.createElement("option");
+          opt.value = kkm;
+          opt.textContent = kkm;
+          sel.appendChild(opt);
+        });
       });
 
       kkmSelect.addEventListener("change", () => {
@@ -1038,6 +1315,13 @@
         }
       });
 
+      audioPreview.addEventListener("loadedmetadata", () => {
+        if (appState.selectedAudioFile && isFinite(audioPreview.duration)) {
+          const sizeMB = (appState.selectedAudioFile.size / (1024 * 1024)).toFixed(2);
+          document.getElementById("selectedFileSize").textContent = `${sizeMB} MB • Durasi ${formatSeconds(audioPreview.duration)}`;
+        }
+      });
+
       removeBtn.addEventListener("click", () => {
         appState.selectedAudioFile = null;
         if (appState.selectedAudioObjectUrl) {
@@ -1100,12 +1384,12 @@
       const closedMsgEl = document.getElementById("portalClosedMessage");
 
       if (openNow) {
-        badge.className = "mt-1 inline-flex items-center gap-1.5 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm";
+        badge.className = "mt-1 inline-flex items-center gap-1.5 bg-emerald-500 text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-sm";
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-white animate-ping"></span><span>DIBUKA</span>`;
         closedScreen.classList.add("hidden");
         formContainer.classList.remove("hidden");
       } else {
-        badge.className = "mt-1 inline-flex items-center gap-1.5 bg-slate-900 text-rose-300 text-xs font-bold px-3 py-1 rounded-full shadow-sm";
+        badge.className = "mt-1 inline-flex items-center gap-1.5 bg-slate-900 text-rose-300 text-xs font-bold px-3.5 py-1 rounded-full shadow-sm";
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>DITUTUP</span>`;
         closedScreen.classList.remove("hidden");
         formContainer.classList.add("hidden");
@@ -1173,6 +1457,16 @@
         const pos = manualInput.selectionStart;
         manualInput.value = manualInput.value.toUpperCase();
         manualInput.setSelectionRange(pos, pos);
+      });
+
+      document.getElementById("copyReceiptBtn").addEventListener("click", async () => {
+        if (!appState.lastReceiptText) return;
+        try {
+          await navigator.clipboard.writeText(appState.lastReceiptText);
+          showToast("Tanda bukti unggah berhasil disalin!", "success");
+        } catch (e) {
+          showToast("Silakan tangkap layar (screenshot) kartu tanda bukti ini.", "info");
+        }
       });
 
       form.addEventListener("submit", async (e) => {
@@ -1279,13 +1573,24 @@
           progPct.textContent = "100%";
           progLabel.textContent = "Selesai! Berkas tersimpan.";
 
+          const formattedTime = formatWaktuID(savedRecord.timestamp);
           document.getElementById("receiptCard").classList.remove("hidden");
-          document.getElementById("receiptTime").textContent = formatWaktuID(savedRecord.timestamp);
+          document.getElementById("receiptId").textContent = savedRecord.id || "-";
+          document.getElementById("receiptTime").textContent = formattedTime;
           document.getElementById("receiptName").textContent = savedRecord.namaPeserta;
           document.getElementById("receiptCat").textContent = savedRecord.kategori;
           document.getElementById("receiptSchool").textContent = savedRecord.lembagaAsal;
           document.getElementById("receiptKKM").textContent = savedRecord.kkmAsal;
           document.getElementById("receiptSong").textContent = savedRecord.judulLagu;
+
+          appState.lastReceiptText =
+            `BUKTI UNGGAH LAGU MENYANYI ISLAMI - PORSENI MI KAB. TULUNGAGUNG 2026\n` +
+            `ID: ${savedRecord.id}\n` +
+            `Waktu: ${formattedTime}\n` +
+            `Nama Peserta: ${savedRecord.namaPeserta} (${savedRecord.kategori})\n` +
+            `Lembaga: ${savedRecord.lembagaAsal}\n` +
+            `KKM Asal: ${savedRecord.kkmAsal}\n` +
+            `Judul Lagu: ${savedRecord.judulLagu}`;
 
           showToast("Alhamdulillah! Berkas lagu berhasil dikirim & disimpan.", "success");
 
@@ -1317,6 +1622,9 @@
       });
     }
 
+    // =====================================================================
+    // AKSES ADMIN TERSEMBUNYI ANTI-GAGAL UNTUK IPAD, HP & DESKTOP
+    // =====================================================================
     function initSecretAdminAccess() {
       const pinModal = document.getElementById("adminPinModal");
       const pinInput = document.getElementById("adminPinInput");
@@ -1330,26 +1638,41 @@
         pinError.classList.add("hidden");
         pinInput.value = "";
         pinModal.classList.remove("hidden");
-        setTimeout(() => pinInput.focus(), 100);
+        setTimeout(() => pinInput.focus(), 120);
       };
 
-      document.getElementById("secretAdminFooterBtn").addEventListener("click", openPinModal);
-
-      document.getElementById("secretLogoTrigger").addEventListener("click", () => {
-        appState.logoClickCount++;
-        if (appState.logoClickCount >= 3) {
-          appState.logoClickCount = 0;
-          openPinModal();
-        }
-        setTimeout(() => { appState.logoClickCount = 0; }, 1500);
+      // 1. Tombol Tanda Khusus Not Balok (♪) di Footer (1x ketuk langsung buka modal PIN)
+      const footerBtn = document.getElementById("secretAdminFooterBtn");
+      footerBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openPinModal();
       });
 
+      // 2. Ketuk 3x pada Logo Transparan (Menggunakan timestamp array agar tahan double-tap iPad)
+      const logoTrigger = document.getElementById("secretLogoTrigger");
+      let tapTimestamps = [];
+      logoTrigger.addEventListener("pointerup", (e) => {
+        const now = Date.now();
+        tapTimestamps = tapTimestamps.filter(t => now - t < 1800);
+        tapTimestamps.push(now);
+        if (tapTimestamps.length >= 3) {
+          tapTimestamps = [];
+          openPinModal();
+        }
+      });
+
+      // 3. Shortcut Keyboard Ctrl + Shift + A
       document.addEventListener("keydown", (e) => {
         if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
           e.preventDefault();
           openPinModal();
         }
       });
+
+      // 4. Mendukung parameter URL ?admin=1 atau #admin
+      if (window.location.hash === "#admin" || new URLSearchParams(window.location.search).get("admin") === "1") {
+        setTimeout(openPinModal, 300);
+      }
 
       document.getElementById("closePinModalBtn").addEventListener("click", () => {
         pinModal.classList.add("hidden");
@@ -1361,14 +1684,14 @@
 
       document.getElementById("adminPinForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const entered = pinInput.value.trim();
-        if (entered.toLowerCase() !== REQUIRED_ADMIN_PIN) {
+        const normalizedPin = pinInput.value.trim().replace(/\s+/g, " ").toLowerCase();
+        if (normalizedPin !== REQUIRED_ADMIN_PIN) {
           pinError.classList.remove("hidden");
           pinInput.focus();
           return;
         }
         appState.isAdminUnlocked = true;
-        appState.adminPin = entered;
+        appState.adminPin = normalizedPin;
         pinModal.classList.add("hidden");
         showToast("Selamat datang di Dashboard Admin PORSENI!", "success");
         switchToAdminView();
@@ -1383,6 +1706,7 @@
     async function switchToAdminView() {
       document.getElementById("participantView").classList.add("hidden");
       document.getElementById("adminDashboardView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       await loadAdminData();
     }
 
@@ -1634,17 +1958,17 @@
               <div class="inline-flex items-center gap-1.5">
                 <button type="button" onclick="playTrackByIndex(${idx})"
                   class="coral-hero hover:opacity-90 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 transition">
-                  <i data-lucide="play" class="w-3.5 h-3.5 shrink-0"></i>
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                   <span>Putar</span>
                 </button>
                 <button type="button" onclick="downloadSingleTrack(${idx})"
                   class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 transition" title="Unduh Berkas Peserta Ini">
-                  <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   <span>Unduh</span>
                 </button>
                 <button type="button" onclick="deleteTrackById('${item.id}')"
                   class="bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 p-1.5 rounded-xl transition" title="Hapus Berkas">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                 </button>
               </div>
             </td>
@@ -1670,7 +1994,7 @@
               </div>
               <button type="button" onclick="deleteTrackById('${item.id}')"
                 class="p-2 rounded-xl bg-white border border-slate-200 text-slate-400 hover:text-rose-600 shrink-0" title="Hapus">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               </button>
             </div>
 
@@ -1699,20 +2023,18 @@
             <div class="grid grid-cols-2 gap-2">
               <button type="button" onclick="playTrackByIndex(${idx})"
                 class="coral-hero text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5">
-                <i data-lucide="play" class="w-3.5 h-3.5 shrink-0"></i>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 <span>Putar Lagu</span>
               </button>
               <button type="button" onclick="downloadSingleTrack(${idx})"
                 class="bg-emerald-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5">
-                <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Unduh File</span>
               </button>
             </div>
           </div>
         `;
       }).join("");
-
-      lucide.createIcons();
     }
 
     async function fetchAudioBlobForItem(item) {
@@ -1786,17 +2108,16 @@
 
     function updatePlayerPlayIcon(isPlaying) {
       const btn = document.getElementById("playerPlayPauseBtn");
-      btn.innerHTML = isPlaying
-        ? `<i data-lucide="pause" class="w-5 h-5"></i>`
-        : `<i data-lucide="play" class="w-5 h-5"></i>`;
-      lucide.createIcons();
-    }
-
-    function formatSeconds(sec) {
-      if (!isFinite(sec)) return "00:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      const eq = document.getElementById("playerEqualizer");
+      if (isPlaying) {
+        btn.innerHTML = `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+        eq.classList.remove("hidden");
+        eq.classList.add("flex");
+      } else {
+        btn.innerHTML = `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+        eq.classList.add("hidden");
+        eq.classList.remove("flex");
+      }
     }
 
     function initMasterAudioPlayerControls() {
@@ -1939,8 +2260,7 @@
         `"${item.namaFileDrive}"`,
         item.fileUrl || ""
       ]);
-      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("
-");
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
       const a = document.createElement("a");
       a.href = encodeURI(csvContent);
       a.download = "Rekap_Lagu_Menyanyi_Islami_PORSENI_2026.csv";
@@ -2055,13 +2375,18 @@
         document.getElementById(id).addEventListener("change", applyAdminTableFilters);
       });
 
+      ["publicSearchInput", "publicFilterKKM"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderPublicRecap);
+        document.getElementById(id).addEventListener("change", renderPublicRecap);
+      });
+
+      document.getElementById("refreshPublicRecapBtn").addEventListener("click", loadPublicRecap);
       document.getElementById("refreshAdminBtn").addEventListener("click", loadAdminData);
       document.getElementById("downloadAllZipBtn").addEventListener("click", downloadAllAsZip);
       document.getElementById("exportCsvBtn").addEventListener("click", exportSubmissionsCsv);
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
-      lucide.createIcons();
       initKKMAndLembagaSelectors();
       initAudioFilePicker();
       initUploadFormSubmission();
