@@ -16,7 +16,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- JSZip untuk Unduh Semua Lagu dalam 1 Folder ZIP -->
+  <!-- JSZip untuk Unduh Semua Lagu dalam 1 Folder ZIP (Terpisah Putra & Putri) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
   <script>
@@ -92,10 +92,22 @@
       max-width: 100%;
       min-width: 0;
     }
+    /* Perbaikan Kolom Batas Waktu agar Rapi & Tidak Melebar di Semua Perangkat */
+    .deadline-input-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      border-radius: 0.75rem;
+    }
     input[type="datetime-local"] {
       display: block;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       min-height: 44px;
+      height: 44px;
+      -webkit-appearance: none;
+      appearance: none;
     }
     input[type="range"].audio-seek {
       -webkit-appearance: none;
@@ -140,7 +152,7 @@
   <!-- ===================================================================== -->
   <script>
     // TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA (/exec) DI ANTARA TANDA KUTIP DI BAWAH INI:
-    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziJKRt6oJc4WTZMjsHaxP73ZrSCveOxShxMsr-yAENUKXAbIxysel-2UMKwROyAUVBgA/exec";
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbznlPBdSK8nN1x_-83x-M-N4USH-jd8QAvG8JNX1Hfg-VPHf8G2vPEFHnonc2hN4VHrDg/exec";
 
     // URL Logo Resmi PORSENI MI Kabupaten Tulungagung 2026
     const OFFICIAL_LOGO_PRIMARY = "https://lh3.googleusercontent.com/d/1iaPFxQM-3T5vFzTOXSdwnuHt-zs8Kxei";
@@ -213,7 +225,6 @@
             <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
             <span>DIBUKA</span>
           </div>
-          <!-- Hitungan Mundur Tepat di Bawah Keterangan DIBUKA -->
           <div id="countdownBox" class="mt-2">
             <div id="countdownText" class="text-xs font-extrabold text-amber-200 tracking-wide">
               Siap menerima berkas
@@ -477,7 +488,6 @@
                 </li>
               </ul>
 
-              <!-- Kotak Narahubung Penanggung Jawab (Muncul Otomatis Jika Diisi Admin) -->
               <div id="guideContactBox" class="hidden pt-3 border-t border-rose-100">
                 <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-3 flex items-start gap-2.5">
                   <div class="w-8 h-8 rounded-xl bg-coral-600 text-white flex items-center justify-center shrink-0 mt-0.5">
@@ -511,7 +521,6 @@
                 <p><span class="text-emerald-200">Judul Lagu:</span> <strong id="receiptSong">-</strong></p>
               </div>
 
-              <!-- Tombol Simpan Bukti dalam Bentuk Gambar (PNG) & Salin Teks -->
               <div class="space-y-2 pt-0.5">
                 <button type="button" id="downloadReceiptImageBtn"
                   class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99]">
@@ -667,18 +676,20 @@
           </div>
 
           <div class="space-y-4">
-            <!-- Baris 1: Batas Waktu Otomatis -->
+            <!-- Baris 1: Batas Waktu Otomatis (Rapi & Tidak Melebar) -->
             <div class="min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <label for="adminDeadlineInput" class="block text-xs font-bold text-slate-700">
                   Batas Waktu Otomatis (Opsional)
                 </label>
-                <button type="button" id="clearDeadlineBtn" class="text-[11px] font-semibold text-rose-600 hover:underline">
+                <button type="button" id="clearDeadlineBtn" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">
                   Kosongkan Batas Waktu
                 </button>
               </div>
-              <input type="datetime-local" id="adminDeadlineInput"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 bg-slate-50/60 focus:bg-white focus:border-coral-500 focus:ring-4 focus:ring-coral-500/10 outline-none transition" />
+              <div class="deadline-input-wrap border border-slate-200 bg-slate-50/60 focus-within:bg-white focus-within:border-coral-500 transition">
+                <input type="datetime-local" id="adminDeadlineInput"
+                  class="w-full px-3.5 py-2 text-xs font-semibold text-slate-800 bg-transparent outline-none" />
+              </div>
             </div>
 
             <!-- Baris 2: Nomor / Narahubung Penanggung Jawab Pengumpulan Lagu -->
@@ -765,12 +776,12 @@
         <audio id="masterAdminAudio" class="hidden"></audio>
       </div>
 
-      <!-- Daftar Berkas Lagu Terkumpul -->
+      <!-- Daftar Berkas Lagu Terkumpul (Urut Berdasarkan Nomor Urut / Nama File) -->
       <div class="bg-white rounded-3xl coral-card-shadow border border-rose-100 overflow-hidden">
         <div class="p-5 border-b border-slate-100 space-y-3">
           <div>
             <h3 class="font-bold text-base text-slate-800">Daftar Berkas Lagu Terkumpul</h3>
-            <p class="text-xs text-slate-500">Isi kolom <strong>No. Urut Tampil</strong> untuk memperbarui nama berkas peserta secara otomatis.</p>
+            <p class="text-xs text-slate-500">Isi kolom <strong>No. Urut Tampil</strong> untuk mengurutkan peserta dan memperbarui nama berkas secara otomatis.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -876,7 +887,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: PRATINJAU & UNDUH BUKTI GAMBAR (JIKA SAFARI MEMBUKA GAMBAR) -->
+  <!-- MODAL 2: PRATINJAU & UNDUH BUKTI GAMBAR -->
   <div id="receiptImageModal" class="fixed inset-0 z-[9999] hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 shadow-2xl space-y-3 text-center">
       <div class="flex items-center justify-between">
@@ -911,10 +922,6 @@
   <!-- JAVASCRIPT LOGIC                                                      -->
   <!-- ===================================================================== -->
   <script>
-    /**
-     * Menghapus background putih pada logo secara otomatis menggunakan Canvas Flood-Fill
-     * dari tepi luar gambar sehingga transparan 100% dan menyatu dengan header.
-     */
     function makeLogoBackgroundTransparent(imgEl) {
       if (!imgEl || imgEl.dataset.processedTransparent === "1") return;
       try {
@@ -1141,7 +1148,7 @@
     const STORAGE_KEY_URL = "porseni_lagu_gas_url";
     const STORAGE_KEY_LOCAL_DB = "porseni_lagu_local_records";
     const STORAGE_KEY_LOCAL_SET = "porseni_lagu_local_settings";
-    const STORAGE_KEY_CACHE_ADMIN = "porseni_lagu_admin_cache_v4";
+    const STORAGE_KEY_CACHE_ADMIN = "porseni_lagu_admin_cache_v5";
 
     let appState = {
       gasUrl: DEFAULT_APPS_SCRIPT_URL || localStorage.getItem(STORAGE_KEY_URL) || "",
@@ -1183,6 +1190,36 @@
       if (cleanNo) parts.push(cleanNo);
       parts.push(cleanKat, cleanJudul, cleanKKM, cleanLembaga, cleanNama);
       return `${parts.join("_")}.${cleanExt}`;
+    }
+
+    /**
+     * Pengurutan otomatis berdasarkan Nomor Urut (jika diisi admin) lalu Nama File / Nama Peserta
+     */
+    function sortSubmissionsByOrderOrName(list) {
+      return [...list].sort((a, b) => {
+        const rawA = String(a.nomorUrut || "").trim();
+        const rawB = String(b.nomorUrut || "").trim();
+        const hasNoA = rawA.length > 0;
+        const hasNoB = rawB.length > 0;
+
+        if (hasNoA && hasNoB) {
+          const numA = parseInt(rawA, 10);
+          const numB = parseInt(rawB, 10);
+          if (!isNaN(numA) && !isNaN(numB) && numA !== numB) {
+            return numA - numB;
+          }
+          const cmpNo = rawA.localeCompare(rawB, "id", { numeric: true, sensitivity: "base" });
+          if (cmpNo !== 0) return cmpNo;
+        } else if (hasNoA && !hasNoB) {
+          return -1;
+        } else if (!hasNoA && hasNoB) {
+          return 1;
+        }
+
+        const fileA = String(a.namaFileDrive || a.namaPeserta || "");
+        const fileB = String(b.namaFileDrive || b.namaPeserta || "");
+        return fileA.localeCompare(fileB, "id", { numeric: true, sensitivity: "base" });
+      });
     }
 
     function showToast(message, type = "info") {
@@ -1272,7 +1309,7 @@
     async function generateAndDownloadReceiptPNG(rec) {
       if (!rec) return;
 
-      const scale = 2; // HD Retina Resolution
+      const scale = 2;
       const W = 760;
       const H = 620;
       const canvas = document.createElement("canvas");
@@ -1281,7 +1318,6 @@
       const ctx = canvas.getContext("2d");
       ctx.scale(scale, scale);
 
-      // 1. Latar Belakang Kartu
       ctx.fillStyle = "#FFF8F7";
       ctx.fillRect(0, 0, W, H);
 
@@ -1292,7 +1328,6 @@
       ctx.strokeStyle = "#FECDD3";
       ctx.stroke();
 
-      // 2. Header Gradien Coral Event
       ctx.save();
       drawRoundRect(ctx, 20, 20, W - 40, 155, 28);
       ctx.clip();
@@ -1303,7 +1338,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(20, 20, W - 40, 155);
 
-      // Motif Titik Islami Halus
       ctx.fillStyle = "rgba(255,255,255,0.12)";
       for (let gx = 40; gx < W - 40; gx += 22) {
         for (let gy = 36; gy < 170; gy += 22) {
@@ -1314,7 +1348,6 @@
       }
       ctx.restore();
 
-      // Logo PORSENI pada Header Bukti (jika termuat)
       const logoEl = document.getElementById("officialLogoImg");
       let textStartX = 52;
       if (logoEl && logoEl.complete && logoEl.naturalWidth > 0 && !logoEl.classList.contains("hidden")) {
@@ -1324,7 +1357,6 @@
         } catch (e) {}
       }
 
-      // Judul Header
       ctx.fillStyle = "#FDE047";
       ctx.font = "bold 13px 'Plus Jakarta Sans', sans-serif";
       ctx.fillText("TANDA BUKTI PENERIMAAN BERKAS LAGU", textStartX, 66);
@@ -1337,7 +1369,6 @@
       ctx.font = "600 14px 'Plus Jakarta Sans', sans-serif";
       ctx.fillText("Cabang Lomba: Menyanyi Islami (Putra / Putri)", textStartX, 124);
 
-      // Lencana Hijau BERKAS DITERIMA
       drawRoundRect(ctx, textStartX, 136, 225, 26, 13);
       ctx.fillStyle = "#10B981";
       ctx.fill();
@@ -1345,7 +1376,6 @@
       ctx.font = "bold 12px 'Plus Jakarta Sans', sans-serif";
       ctx.fillText("✓ BERKAS BERHASIL DITERIMA", textStartX + 14, 153);
 
-      // 3. Isi Rincian Peserta
       const rows = [
         { label: "ID Bukti Unggah", value: rec.id || "-" },
         { label: "Waktu Diterima", value: formatWaktuID(rec.timestamp) },
@@ -1380,7 +1410,6 @@
         curY += blockHeight + 10;
       });
 
-      // 4. Footer Kotak Bukti
       drawRoundRect(ctx, 44, H - 92, W - 88, 52, 14);
       ctx.fillStyle = "#ECFDF5";
       ctx.fill();
@@ -1399,7 +1428,6 @@
       const safeName = String(rec.namaPeserta || "PESERTA").replace(/[^A-Z0-9]+/gi, "_");
       const fileName = `Bukti_Lagu_PORSENI2026_${safeName}.png`;
 
-      // Unduh file PNG
       const link = document.createElement("a");
       link.download = fileName;
       link.href = dataUrl;
@@ -1407,16 +1435,12 @@
       link.click();
       link.remove();
 
-      // Tampilkan modal pratinjau agar pengguna iPad/iPhone Safari juga bisa langsung tekan tahan -> Simpan ke Foto
       const previewImg = document.getElementById("receiptPreviewImg");
       previewImg.src = dataUrl;
       document.getElementById("receiptImageModal").classList.remove("hidden");
       showToast("Gambar tanda bukti berhasil dibuat & diunduh!", "success");
     }
 
-    // =====================================================================
-    // TAB PESERTA & STATUS SETORAN KKM
-    // =====================================================================
     window.switchParticipantTab = async function(tab) {
       const btnUp = document.getElementById("tabBtnUpload");
       const btnRec = document.getElementById("tabBtnRecap");
@@ -1654,9 +1678,6 @@
       document.getElementById("dropZone").classList.add("hidden");
     }
 
-    // =====================================================================
-    // SINKRONISASI STATUS PORTAL, COUNTDOWN SISA WAKTU & NARAHUBUNG
-    // =====================================================================
     let countdownInterval = null;
     function applyPortalStatusUI() {
       const s = appState.settings;
@@ -1670,7 +1691,6 @@
         document.getElementById("fallbackLogoSvg").classList.add("hidden");
       }
 
-      // Tampilkan Narahubung Penanggung Jawab jika diisi Admin
       const cp = String(s.contact_person || "").trim();
       const headerCpBadge = document.getElementById("headerContactBadge");
       const guideCpBox = document.getElementById("guideContactBox");
@@ -1713,7 +1733,6 @@
         closedMsgEl.textContent = s.closed_message || "Pengumpulan berkas lagu telah ditutup oleh Panitia.";
       }
 
-      // Hitungan Mundur Sisa Waktu Tepat di Bawah Status DIBUKA
       if (countdownInterval) clearInterval(countdownInterval);
       const cdText = document.getElementById("countdownText");
       const dlLabel = document.getElementById("deadlineTargetLabel");
@@ -1752,7 +1771,6 @@
     }
 
     async function loadInitialStatus() {
-      // Muat cepat dari cache lokal terlebih dahulu agar 0ms lag
       const savedSet = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_SET) || "null");
       if (savedSet) {
         appState.settings = { ...appState.settings, ...savedSet };
@@ -1778,7 +1796,6 @@
       }
     }
 
-    // Konversi ArrayBuffer ke Base64 super cepat untuk file audio besar
     function fileToBase64Fast(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1978,16 +1995,16 @@
       });
     }
 
+    // =====================================================================
+    // PROTEKSI PIN ADMIN KETAT (TIDAK PERNAH BYPASS OTOMATIS)
+    // =====================================================================
     function initSecretAdminAccess() {
       const pinModal = document.getElementById("adminPinModal");
       const pinInput = document.getElementById("adminPinInput");
       const pinError = document.getElementById("pinErrorText");
 
       const openPinModal = () => {
-        if (appState.isAdminUnlocked) {
-          switchToAdminView();
-          return;
-        }
+        // Selalu minta verifikasi PIN agar aman dan tidak terbuka otomatis tanpa PIN
         pinError.classList.add("hidden");
         pinInput.value = "";
         pinModal.classList.remove("hidden");
@@ -1997,12 +2014,15 @@
       const footerBtn = document.getElementById("secretAdminFooterBtn");
       footerBtn.addEventListener("click", (e) => {
         e.preventDefault();
+        e.stopPropagation();
         openPinModal();
       });
 
       const logoTrigger = document.getElementById("secretLogoTrigger");
       let tapTimestamps = [];
-      logoTrigger.addEventListener("pointerup", () => {
+      logoTrigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         const now = Date.now();
         tapTimestamps = tapTimestamps.filter(t => now - t < 1800);
         tapTimestamps.push(now);
@@ -2018,10 +2038,6 @@
           openPinModal();
         }
       });
-
-      if (window.location.hash === "#admin" || new URLSearchParams(window.location.search).get("admin") === "1") {
-        setTimeout(openPinModal, 250);
-      }
 
       document.getElementById("closePinModalBtn").addEventListener("click", () => {
         pinModal.classList.add("hidden");
@@ -2042,25 +2058,30 @@
         appState.isAdminUnlocked = true;
         appState.adminPin = normalizedPin;
         pinModal.classList.add("hidden");
-        showToast("Selamat datang di Dashboard Admin PORSENI!", "success");
+        showToast("PIN terverifikasi. Membuka Dashboard Admin...", "success");
         switchToAdminView();
       });
 
       document.getElementById("exitAdminBtn").addEventListener("click", () => {
+        appState.isAdminUnlocked = false;
+        appState.adminPin = "";
         document.getElementById("adminDashboardView").classList.add("hidden");
         document.getElementById("participantView").classList.remove("hidden");
       });
     }
 
     async function switchToAdminView() {
+      if (!appState.isAdminUnlocked || !appState.adminPin) {
+        document.getElementById("adminPinModal").classList.remove("hidden");
+        return;
+      }
       document.getElementById("participantView").classList.add("hidden");
       document.getElementById("adminDashboardView").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
 
-      // Tampilkan cache admin instan (0ms latency) sambil sinkronisasi data terbaru di latar belakang
       const cachedAdmin = JSON.parse(localStorage.getItem(STORAGE_KEY_CACHE_ADMIN) || "null");
       if (cachedAdmin && Array.isArray(cachedAdmin.items)) {
-        appState.submissions = cachedAdmin.items;
+        appState.submissions = sortSubmissionsByOrderOrName(cachedAdmin.items);
         renderAdminDashboard();
       }
       await loadAdminData();
@@ -2068,7 +2089,8 @@
 
     async function loadAdminData() {
       if (!appState.gasUrl) {
-        appState.submissions = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_DB) || "[]");
+        const localData = JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL_DB) || "[]");
+        appState.submissions = sortSubmissionsByOrderOrName(localData);
         renderAdminDashboard();
         return;
       }
@@ -2077,7 +2099,7 @@
         const res = await fetch(`${appState.gasUrl}?action=getAdminData&pin=${encodeURIComponent(appState.adminPin)}`);
         const json = await res.json();
         if (json.status === "success") {
-          appState.submissions = (json.items || []).map(item => {
+          const mapped = (json.items || []).map(item => {
             const extMatch = String(item.namaFileDrive || "").match(/\.([a-zA-Z0-9]+)$/);
             const ext = extMatch ? extMatch[1].toLowerCase() : "mp3";
             const nomor = item.nomorUrut || "";
@@ -2088,6 +2110,7 @@
               namaFileDrive: buildStandardFileName(nomor, item.kategori, item.judulLagu, item.kkmAsal, item.lembagaAsal, item.namaPeserta, ext)
             };
           });
+          appState.submissions = sortSubmissionsByOrderOrName(mapped);
           appState.settings = { ...appState.settings, ...(json.settings || {}) };
           localStorage.setItem(STORAGE_KEY_CACHE_ADMIN, JSON.stringify({ items: appState.submissions }));
           localStorage.setItem(STORAGE_KEY_LOCAL_SET, JSON.stringify(appState.settings));
@@ -2176,10 +2199,8 @@
       applyAdminTableFilters();
     }
 
-    // Optimistic UI Update untuk Nomor Urut Peserta (Langsung berubah di layar tanpa menunggu)
     window.saveParticipantOrderNumber = async function(id, sourceType) {
       const inputEl = document.getElementById(`orderInput_${sourceType}_${id}`);
-      const btnEl = document.getElementById(`orderBtn_${sourceType}_${id}`);
       if (!inputEl) return;
 
       const newNomor = inputEl.value.trim();
@@ -2202,9 +2223,9 @@
         ext
       );
 
-      // Update layar secara instan (0ms)
       appState.submissions[idxInMain].nomorUrut = newNomor;
       appState.submissions[idxInMain].namaFileDrive = updatedFileName;
+      appState.submissions = sortSubmissionsByOrderOrName(appState.submissions);
       if (appState.audioCache[targetItem.fileId]) {
         appState.audioCache[targetItem.fileId].fileName = updatedFileName;
       }
@@ -2212,7 +2233,7 @@
 
       if (!appState.gasUrl) {
         localStorage.setItem(STORAGE_KEY_LOCAL_DB, JSON.stringify(appState.submissions));
-        showToast(newNomor ? `No. Urut "${newNomor}" disimpan!` : "No. Urut dikosongkan!", "success");
+        showToast(newNomor ? `No. Urut "${newNomor}" disimpan & diurutkan!` : "No. Urut dikosongkan!", "success");
         return;
       }
 
@@ -2231,13 +2252,21 @@
         if (json.status !== "success") {
           throw new Error(json.message || "Gagal menyimpan nomor urut.");
         }
-        appState.submissions[idxInMain].namaFileDrive = json.namaFileDrive || updatedFileName;
+        const refreshedIdx = appState.submissions.findIndex(x => x.id === id);
+        if (refreshedIdx !== -1) {
+          appState.submissions[refreshedIdx].namaFileDrive = json.namaFileDrive || updatedFileName;
+        }
+        appState.submissions = sortSubmissionsByOrderOrName(appState.submissions);
         localStorage.setItem(STORAGE_KEY_CACHE_ADMIN, JSON.stringify({ items: appState.submissions }));
-        showToast(newNomor ? `No. Urut "${newNomor}" tersimpan ke Drive!` : "No. Urut dikosongkan!", "success");
+        applyAdminTableFilters();
+        showToast(newNomor ? `No. Urut "${newNomor}" tersimpan & terurut!` : "No. Urut dikosongkan!", "success");
       } catch (err) {
-        // Kembalikan jika gagal
-        appState.submissions[idxInMain].nomorUrut = prevNomor;
-        appState.submissions[idxInMain].namaFileDrive = prevFileName;
+        const revertIdx = appState.submissions.findIndex(x => x.id === id);
+        if (revertIdx !== -1) {
+          appState.submissions[revertIdx].nomorUrut = prevNomor;
+          appState.submissions[revertIdx].namaFileDrive = prevFileName;
+        }
+        appState.submissions = sortSubmissionsByOrderOrName(appState.submissions);
         applyAdminTableFilters();
         showToast(err.message || "Gagal memperbarui nomor urut.", "error");
       }
@@ -2249,16 +2278,18 @@
       const fKat = document.getElementById("adminFilterKategori").value;
       const fLagu = document.getElementById("adminFilterLagu").value;
 
-      const filtered = appState.submissions.filter(item => {
-        if (fKKM && item.kkmAsal !== fKKM) return false;
-        if (fKat && item.kategori !== fKat) return false;
-        if (fLagu && item.judulLagu !== fLagu) return false;
-        if (q) {
-          const hay = `${item.nomorUrut || ""} ${item.namaPeserta} ${item.lembagaAsal} ${item.kkmAsal} ${item.judulLagu} ${item.namaFileDrive}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+      const filtered = sortSubmissionsByOrderOrName(
+        appState.submissions.filter(item => {
+          if (fKKM && item.kkmAsal !== fKKM) return false;
+          if (fKat && item.kategori !== fKat) return false;
+          if (fLagu && item.judulLagu !== fLagu) return false;
+          if (q) {
+            const hay = `${item.nomorUrut || ""} ${item.namaPeserta} ${item.lembagaAsal} ${item.kkmAsal} ${item.judulLagu} ${item.namaFileDrive}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+      );
 
       appState.filteredSubmissions = filtered;
       const tbody = document.getElementById("adminSongsTableBody");
@@ -2394,9 +2425,6 @@
       }).join("");
     }
 
-    // =====================================================================
-    // PEMUTAR AUDIO RESPONSIF (PLAY / PAUSE INSTAN + PRE-FETCH TRACK NEXT)
-    // =====================================================================
     async function fetchAudioBlobForItem(item) {
       if (appState.audioCache[item.fileId]) {
         appState.audioCache[item.fileId].fileName = item.namaFileDrive;
@@ -2478,7 +2506,6 @@
         updatePlayerPlayIcon(true);
         applyAdminTableFilters();
 
-        // Pre-fetch lagu berikutnya di latar belakang agar tombol Next 0ms lag
         const nextItem = appState.filteredSubmissions[idx + 1];
         if (nextItem && !appState.audioCache[nextItem.fileId]) {
           fetchAudioBlobForItem(nextItem).catch(() => {});
@@ -2579,8 +2606,10 @@
       }
     };
 
+    // Mengunduh seluruh lagu dalam 1 folder ZIP dengan sub-folder terpisah Putra & Putri, sudah terurut
     async function downloadAllAsZip() {
-      const list = appState.filteredSubmissions.length > 0 ? appState.filteredSubmissions : appState.submissions;
+      const rawList = appState.filteredSubmissions.length > 0 ? appState.filteredSubmissions : appState.submissions;
+      const list = sortSubmissionsByOrderOrName(rawList);
       if (list.length === 0) {
         showToast("Tidak ada berkas lagu untuk diunduh.", "error");
         return;
@@ -2595,19 +2624,23 @@
 
       try {
         const zip = new JSZip();
-        const folder = zip.folder("Berkas Lagu Menyanyi Islami Porseni Kabupaten");
+        const rootFolder = zip.folder("Berkas Lagu Menyanyi Islami Porseni Kabupaten");
+        const putraFolder = rootFolder.folder("Putra");
+        const putriFolder = rootFolder.folder("Putri");
 
         for (let i = 0; i < list.length; i++) {
           const item = list[i];
           const pct = Math.round(((i + 1) / list.length) * 85);
-          statusText.textContent = `Mengambil berkas (${i + 1}/${list.length}): ${item.namaFileDrive}`;
+          statusText.textContent = `Mengemas berkas (${i + 1}/${list.length}): ${item.namaFileDrive}`;
           progBar.style.width = `${pct}%`;
 
           const cached = await fetchAudioBlobForItem(item);
-          folder.file(item.namaFileDrive, cached.blob);
+          const isPutra = String(item.kategori || "").toLowerCase() === "putra";
+          const targetSub = isPutra ? putraFolder : putriFolder;
+          targetSub.file(item.namaFileDrive, cached.blob);
         }
 
-        statusText.textContent = "Mengompres seluruh berkas menjadi file ZIP...";
+        statusText.textContent = "Mengompres seluruh folder lagu menjadi file ZIP...";
         progBar.style.width = "95%";
 
         const zipBlob = await zip.generateAsync({ type: "blob" });
@@ -2621,7 +2654,7 @@
         setTimeout(() => URL.revokeObjectURL(zipUrl), 10000);
 
         progBar.style.width = "100%";
-        showToast(`Berhasil mengunduh ${list.length} berkas lagu dalam 1 folder ZIP!`, "success");
+        showToast(`Berhasil mengunduh ${list.length} berkas (terpisah Putra & Putri) dalam 1 folder ZIP!`, "success");
       } catch (err) {
         showToast("Gagal membuat arsip ZIP: " + err.message, "error");
       } finally {
@@ -2630,7 +2663,7 @@
     }
 
     function exportSubmissionsCsv() {
-      const list = appState.submissions;
+      const list = sortSubmissionsByOrderOrName(appState.submissions);
       if (list.length === 0) {
         showToast("Belum ada data untuk diekspor.", "error");
         return;
@@ -2715,7 +2748,6 @@
         const contactPerson = document.getElementById("adminContactPersonInput").value.trim();
         const closedMsg = document.getElementById("adminClosedMsgInput").value.trim();
 
-        // Terapkan instan pada layar & cache lokal
         appState.settings.upload_open = uploadOpen;
         appState.settings.deadline_iso = deadlineIso;
         appState.settings.contact_person = contactPerson;
